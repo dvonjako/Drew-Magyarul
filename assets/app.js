@@ -4,16 +4,87 @@ function voices(){voice=window.speechSynthesis?.getVoices().find(v=>/^hu(-|_|$)/
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=voices}voices()
 function stopAudio(){window.speechSynthesis?.cancel()}
 function speak(s){if(!voice){$('voice').scrollIntoView();return}let a=new SpeechSynthesisUtterance(s);a.lang='hu-HU';a.voice=voice;a.rate=.86;speechSynthesis.speak(a)}
-function playAll(){stopAudio();data[$('sel').selectedIndex][1].slice(5).forEach(x=>speak(x[0]))}
+function playAll(){stopAudio();data[+$('sel').value][1].slice(5).forEach(x=>speak(x[0]))}
 function row(el,[hu,en]){let d=document.createElement('div');d.className='row';let b=document.createElement('b'),e=document.createElement('span'),p=document.createElement('button');b.lang='hu';b.className='hu';e.className='en';p.textContent='▶';p.ariaLabel='Play Hungarian';p.onclick=()=>{stopAudio();speak(hu)};b.append(p,hu);e.textContent=en;d.append(b,e);el.append(d)}
-function show(q){$('verbs').hidden=true;$('openverbs').classList.remove('active');stopAudio();$('xmas').hidden=!q;$('course').hidden=q;$('quick').classList.toggle('active',q);$('lesson').classList.toggle('active',!q)}
-function mode(s){$('course').className=s}
-function go(n){let s=$('sel');s.selectedIndex=Math.min(72,Math.max(0,s.selectedIndex+n));render()}
-function render(){stopAudio();let j=$('sel').selectedIndex,[t,a,h]=data[j];$('days').textContent='Days '+(j*5+1)+'–'+(j*5+5)+'  /  '+(j<59?'Conversation':'Short reading');$('title').textContent=t;$('note').textContent=h;$('lines').replaceChildren();$('words').replaceChildren();a.forEach((x,i)=>row($(i<5?'words':'lines'),x))}
-data.forEach(([t],i)=>$('sel').add(new Option((i+1)+' · '+t,i)))
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const root=document.documentElement;
+function remember(key,value){try{localStorage.setItem(key,value)}catch{}}
+function recall(key){try{return localStorage.getItem(key)}catch{return null}}
+function theme(dark){
+ root.classList.toggle('dark',dark);
+ $('theme').textContent=dark?'☀':'☾';
+ $('theme').setAttribute('aria-pressed',dark);
+}
+theme((recall('look')|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark');
+$('theme').onclick=()=>{
+ const dark=!root.classList.contains('dark');
+ const swap=()=>{theme(dark);remember('look',dark?'dark':'light')};
+ if(!document.startViewTransition||reduced.matches)return swap();
+ const r=$('theme').getBoundingClientRect();
+ root.style.setProperty('--point',(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px');
+ document.startViewTransition(swap);
+};
+let page='today';
+function animateIn(el,dx=0){
+ if(reduced.matches)return;
+ el.getAnimations().forEach(a=>a.cancel());
+ el.animate([{opacity:0,transform:'translate('+dx+'px,14px) scale(.985)'},{opacity:1,transform:'none'}],
+ {duration:el.id==='question'?220:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+function home(){
+ const records=Object.values(progress);
+ const due=records.filter(x=>x.due<=Date.now()).length;
+ $('due').textContent=records.length?due+' due · '+records.length+' forms tried':'60 verbs · 8 topics';
+ for(const [key,id] of [['course','resume'],['read','book']]){
+  const saved=recall(key);
+  if(saved && data[saved]) $(id).textContent='Resume · '+data[saved][0];
+ }
+}
+function navigate(target){
+ stopAudio();
+ page=target;
+ const id=page==='read'?'course':page;
+ document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==id);
+ document.querySelectorAll('nav button').forEach(el=>{
+  if(el.dataset.page===target)el.setAttribute('aria-current','page');
+  else el.removeAttribute('aria-current');
+ });
+ if(id==='course'){
+  const reading=page==='read';
+  const start=reading?59:0;
+  $('sel').replaceChildren();
+  data.forEach(([title],i)=>{if((i>=59)===reading)$('sel').add(new Option((i+1)+' · '+title,i))});
+  $('sel').value=recall(page)||start;
+  if($('sel').selectedIndex<0)$('sel').selectedIndex=0;
+  $('course').classList.toggle('reading',reading);
+  render();
+ }
+ if(id==='today')home();
+ if(id==='verbs'&&!staged)opt();
+ window.scrollTo(0,0);
+ const heading=$(id).querySelector('h1');
+ heading.tabIndex=-1;heading.focus({preventScroll:true});
+ animateIn($(id));
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));
+function mode(s){
+ $('course').classList.remove('hidehu','hideen');
+ if(s)$('course').classList.add(s);
+ document.querySelectorAll('#course button[onclick^="mode"]').forEach((b,i)=>b.setAttribute('aria-pressed',i===['','hideen','hidehu'].indexOf(s)));
+ animateIn($('lines'));
+}
+function turn(n){render();animateIn($('lines'),n*36);animateIn($('title'),n*18)}
+function go(n){$('sel').selectedIndex+=n;turn(n)}
+function render(){stopAudio();const select=$('sel');
+$('prev').disabled=select.selectedIndex===0;
+$('next').disabled=select.selectedIndex===select.length-1;
+remember(page,select.value);
+let j=+select.value,[t,a,h]=data[j];$('days').textContent='Days '+(j*5+1)+'–'+(j*5+5)+'  /  '+(j<59?'Conversation':'Short reading');$('title').textContent=t;$('note').textContent=h;$('lines').replaceChildren();$('words').replaceChildren();a.forEach((x,i)=>row($(i<5?'words':'lines'),x))}
+
 let a=data[0][1],b=data[1][1],c=data[2][1];
 for(let [t,arr] of [['Open a present',[a[5],a[7],a[8],a[9],a[10]]],['Ask about their collection',[a[11],a[12],a[13],a[14],b[9],b[11]]],['Play a round',[b[13],c[5],c[7],c[8],c[12],c[13]]],['If they talk too fast',[['Egy kicsit lassabban, kérlek!','A little slower, please!'],['Mit jelent az, hogy „ritka”?','What does “rare” mean?'],['Megmutatod még egyszer?','Will you show me one more time?']]]]){let h=document.createElement('h2');h.textContent=t;$('sheet').append(h);arr.forEach(x=>row($('sheet'),x))}
-render();show(true)
+
 
 const topics = {
   'All verbs': V.map((_,i)=>i),
@@ -40,6 +111,7 @@ try{progress=JSON.parse(localStorage.getItem('magyarulVerbs1')||'{}')}catch{pers
 function save(){try{localStorage.setItem('magyarulVerbs1',JSON.stringify(progress))}catch{persistent=false}}
 function opt(){let i=+$('verb').value;for(let k of [2,3])$('tense').options[k].disabled=(i>=0?[i]:topics[$('topic').value]).every(n=>V[n][2].length<4);if((i>=0?[i]:topics[$('topic').value]).every(n=>V[n][2].length<4)&&+$('tense').value>=2)$('tense').value=0;nextQ()}
 function nextQ(){
+animateIn($('question'),22);
 let v=+$('verb').value,k=+$('tense').value,m=$('kind').selectedIndex;
 pool=[];V.forEach(([inf,en,r],i)=>{if((v<0?topics[$('topic').value].includes(i):v===i)&&r[k])P.forEach((p,j)=>pool.push([i,k,j]))});
 let due=pool.filter(x=>progress[x]&&progress[x].due<=Date.now()),fresh=pool.filter(x=>!progress[x]);
@@ -53,10 +125,23 @@ $('label').textContent=T[k]+' · '+inf+' / '+en;
 $('question').textContent=[p+' + '+inf,a+' → which pronoun?',p+' ___ '+cue,r[k^1][j]+' → '+T[k].split(' ')[0]+' ('+p+')'][m];
 $('typed').value='';$('typed').placeholder=m===1?'én, te, ő, mi, ti or ők':'Type or answer aloud';$('answer').textContent='';$('before').hidden=false;$('after').hidden=true;$('typed').disabled=false;staged=false
 }
-function showA(check){let val=$('typed').value.trim().toLowerCase().normalize('NFC');if(check&&!val)return;let right=val===correct||val===alt;let [i,k,j]=cur;let a=V[i][2][k][j],cue=F[i][k>>1];$('answer').textContent=(check?(right?'Correct! ':'Compare your answer. '):'')+correct+(alt?' (also '+alt+')':'')+' · '+P[j]+' '+(i===0?cue+' '+a:a+' '+cue);$('before').hidden=true;$('after').hidden=false;$('typed').disabled=true;staged=true;$(check&&!right?'again':'got').focus()}
+function showA(check){let val=$('typed').value.trim().toLowerCase().normalize('NFC');if(check&&!val)return;let right=val===correct||val===alt;let [i,k,j]=cur;let a=V[i][2][k][j],cue=F[i][k>>1];$('answer').textContent=(check?(right?'Correct! ':'Compare your answer. '):'')+correct+(alt?' (also '+alt+')':'')+' · '+P[j]+' '+(i===0?cue+' '+a:a+' '+cue);$('before').hidden=true;$('after').hidden=false;$('typed').disabled=true;staged=true;animateIn($('answer'));$(check&&!right?'again':'got').focus()}
 function grade(ok){if(!staged)return;prior=String(cur);let n=ok?Math.min(5,(progress[cur]?.n||0)+1):0;progress[cur]={n,due:Date.now()+[0,1,3,7,14,30][n]*86400000};save();nextQ();$('typed').focus()}
 for(let id of ['verb','kind','tense'])$(id).onchange=opt;
 $('again').onclick=()=>grade(false);$('got').onclick=()=>grade(true);$('check').onclick=()=>showA(true);$('reveal').onclick=()=>showA(false);
 $('typed').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();showA(!!e.target.value.trim())}};
 for(let c of 'áéíóöőúüű'){let b=document.createElement('button');b.textContent=c;b.onclick=()=>{let t=$('typed');if(!t.disabled){t.setRangeText(c,t.selectionStart,t.selectionEnd,'end');t.focus()}};$('marks').append(b)}
-$('openverbs').onclick=()=>{show(false);$('lesson').classList.remove('active');$('course').hidden=true;$('verbs').hidden=false;$('openverbs').classList.add('active');opt()};opt();
+$('practiceCard').onclick=()=>{
+ const pending=Object.entries(progress).filter(([,record])=>record.due<=Date.now())
+   .sort((a,b)=>a[1].due-b[1].due);
+ if(pending.length&&!staged){
+  const [verb,tense]=pending[0][0].split(',');
+  $('topic').selectedIndex=0;
+  selectTopic();
+  $('verb').value=verb;
+  $('tense').value=tense;
+  if($('kind').selectedIndex===4)$('kind').selectedIndex=0;
+ }
+ navigate('verbs');
+};
+navigate('today');

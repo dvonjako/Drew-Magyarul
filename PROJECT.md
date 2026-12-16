@@ -2,7 +2,7 @@
 
 The goal is spontaneous family conversation and eventually reading books and watching TV in Hungarian. Keep the focus on speaking aloud, with self-assessment and no microphone requirement. Retain the offline reader and separate Anki workflow.
 
-The next design pass should prioritize mobile use, readable typography, restrained red and green accents, and accessible light and dark themes. Keep short sessions easy to start.
+Today opens the Christmas sheet, Learn covers conversations, Read covers stories and Practice covers drills. The theme follows the system until overridden. Reading positions use course and read in local storage. Keep short sessions easy to start.
 
 ## Data and compatibility
 
@@ -22,4 +22,4 @@ The original packages in baseline/ remain immutable inputs. The site serves down
 
 Local checks passed for unchanged fields, correction, addition, repeated import and real review history in disposable profiles. Edge loaded lesson and verb options at desktop and phone window sizes offline. GitHub Actions has not run yet.
 
-Next implement progress backup and validated restore, including an export helper for the standalone HTML origin. Then test all drill modes and subdirectory hosting, redesign in stages, capture screenshots and review privacy. For an optional desktop updater, preview differences against the last imported fields, skip local conflicts by default and require confirmation before applying changes. Never open the live collection without permission. No publication or license decision yet.
+Next implement progress backup and validated restore, including an export helper for the standalone HTML origin. Refresh assets/preview-*.png after major UI changes. For an optional desktop updater, preview differences against the last imported fields, skip local conflicts by default and require confirmation before applying changes. Never open the live collection without permission. No publication or license decision yet.

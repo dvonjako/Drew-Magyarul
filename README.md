@@ -4,11 +4,15 @@ Magyarul is a Hungarian practice app for everyday conversations. Start by asking
 
 [Open the app locally](#run-locally) · [Download Magyarul for Anki](https://github.com/dvonjako/Drew-Magyarul/raw/refs/heads/main/downloads/Magyarul.apkg) · [Print the Christmas conversation sheet](downloads/Karacsony.pdf)
 
+[Open Magyarul](https://dvonjako.github.io/Drew-Magyarul/) · [Mobile preview](assets/preview-390.png)
+
+![Today in dark mode](assets/preview-1280.png)
+
 ## Try a five-minute session
 
-1. Open **73 lessons** and choose **Pokémon cards**. Read the exchange aloud.
+1. Open **Learn** and choose **Pokémon cards**. Read the exchange aloud.
 2. Select **English only** and try to ask “Which is the rarest?” Switch back to **Both** to check your answer.
-3. Open **Verbs** and choose *játszani* (to play). Practice **te** for one person and **ti** for a group.
+3. Open **Practice** and choose *játszani* (to play). Practice **te** for one person and **ti** for a group.
 4. Ask a follow-up question in your own words.
 
 ## What's included
@@ -32,7 +36,7 @@ Progress stays in the current browser and origin. A downloaded copy and the host
 | Verbs | 1,236 | Two forms per day |
 | Total | 3,061 | Seven per day |
 
-For short sessions, open **Verbs** on the site and choose a topic like Talking with family, Godot & programming, or Exercise & soccer. Try a mixed round or choose one verb. Website practice and Anki reviews are independent.
+For short sessions, open **Practice** on the site and choose a topic like Talking with family, Godot & programming, or Exercise & soccer. Try a mixed round or choose one verb. Website practice and Anki reviews are independent.
 
 ## Run locally
 
