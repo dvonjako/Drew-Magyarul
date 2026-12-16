@@ -1,0 +1,25 @@
+
+*{box-sizing:border-box}body{background:#f7f5ef;color:#182f32;font:17px/1.5 system-ui;margin:0 auto;padding:24px;max-width:910px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #204846;padding-bottom:10px}b,summary{color:#076156}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1;margin:18px 0}h1{font-size:2.4em}h2{font-size:1.8em}
+button,select{background:#fff;border:1px solid #bacac3;font:inherit;color:inherit;border-radius:8px;padding:7px 12px;cursor:pointer;max-width:100%}button:hover,button.active{background:#164f4a;color:white}
+nav,.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}small,.label{font:700 12px/1.4 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#96613e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:11px 0;border-bottom:1px solid #d9ded7;break-inside:avoid}
+.row span{color:#4b5c61}.row button{font-size:13px;padding:3px 7px;margin-right:7px}
+aside,details{background:#e5eee7;padding:15px 20px;border-radius:9px;margin:20px 0}summary{cursor:pointer;font-weight:600}
+[hidden],.hideen .en,.hidehu .hu{display:none!important}
+@media(max-width:580px){.row{grid-template-columns:1fr;gap:2px}body{padding:15px;font-size:16px}h1{font-size:2em}}
+@page{size:letter;margin:.5in}
+@media print{body{font-size:11pt;padding:0;background:white}header,nav,button,.bar,details,#voice{display:none!important}.row{padding:4px 0;grid-template-columns:1fr 1fr}h1{font-size:24pt}h2{font-size:15pt;margin:11px 0 3px}aside{margin:8px 0;padding:6px 0}}
+
+
+#verbs select{font-size:16px}#verbs button{font-size:16px}#question{font:normal 2rem Georgia;margin:18px 0}#drill{border-top:4px solid #0b655b;background:#fff;padding:22px;border-radius:10px}#typed{font:inherit;padding:10px;width:100%;border:1px solid #94b4af;border-radius:6px}#marks button{padding:4px 10px}#answer{font-size:1.2em;color:#12584d}#grid{overflow:auto}#grid table{border-collapse:collapse;width:100%}#grid td,#grid th{padding:6px;text-align:left;border-bottom:1px solid #ceddd7}#grid button{width:100%;min-width:100px}
+
+
+.download{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.download a{background:#11594f;color:white;font-weight:600;text-decoration:none;padding:11px 16px;border-radius:10px}
+.download a:hover{text-decoration:underline}
+.download span,.install{font-size:.9rem}
+.install{padding:0;background:none;margin:10px 0 22px;overflow-wrap:anywhere}
+#topic{margin:6px 0}
+@media print{.download{display:none}}

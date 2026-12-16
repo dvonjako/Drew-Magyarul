@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Magyarul • Drew’s reader</title>
+<link rel="stylesheet" href="./assets/style.css"><body><header><b>MAGYARUL</b><small>Drew’s Hungarian reader</small></header>
+<nav><button id=quick onclick="show(true)">Christmas</button><button id=lesson onclick="show(false)">73 lessons</button><button id=openverbs>Verbs</button><button onclick="print()">Print</button></nav>
+<div class="download">
+<a href="./downloads/Magyarul.apkg" download>↓ Download Magyarul for Anki</a>
+<span>3,061 cards · 7 new per day</span>
+</div>
+<details class="install"><summary>How to import or upgrade</summary>
+<p>Open the file in Anki. On a first import, enable deck presets. Study Magyarul for five lesson cards and two verb forms per day, or expand it to choose Conversations, Readings or Verbs.</p>
+<p>Already imported the separate decks? Back up first. Import in the same profile with scheduling off and update only newer notes. Existing cards stay in their old decks. In Browse, use Change Deck on these searches to group them without resetting reviews.</p>
+<ul><li><code>deck:"Magyarul Verbs"</code> → Magyarul → Verbs</li>
+<li><code>deck:Magyarul tag:Magyarul::U* -Unit:6* -Unit:7*</code> → Magyarul → Lessons → Conversations</li>
+<li><code>deck:Magyarul tag:Magyarul::U* (Unit:6* OR Unit:7*)</code> → Magyarul → Lessons → Readings</li></ul>
+<p>Check that the parent allows seven new cards per day, Lessons five and Verbs two. Your website progress stays separate.</p></details>
+<section id=verbs hidden><small>60 verbs · 1,236 forms</small><h1>Conjugation practice</h1>
+<label for=topic>What are you doing today?</label> <select id=topic></select>
+<div class=bar><select id=verb aria-label="Verb"><option value="-1">Mix all verbs</option></select><select id=tense aria-label="Form"></select><select id=kind aria-label="Exercise"><option>Recall</option><option>Who is it?</option><option>Fill the gap</option><option>Change tense</option><option>Tables</option></select></div>
+<div id=drill><small id=label></small><h2 id=question></h2>
+<input id=typed placeholder="Type or answer aloud" autocapitalize=off autocomplete=off spellcheck=false aria-label="Your answer"><div id=marks class=bar></div>
+<div class=bar id=before><button id=check class=active>Check</button><button id=reveal>Show answer</button></div>
+<div aria-live=polite id=answer></div><div id=after hidden class=bar><button id=again>Again</button><button class=active id=got>Got it</button></div>
+</div>
+<div id=grid hidden></div><aside id=stats></aside><details><summary>How to practice</summary><p>Start with present indefinite and say the form before checking. For “Who is it?” enter a Hungarian pronoun. In Tables, tap any cell to reveal or hide it. For Change tense, choose the tense you want to produce.</p>
+<p>Try <b>Olvasok egy könyvet</b> (I’m reading a book) and <b>Olvasom a könyvet</b> (I’m reading the book). These drills use an indefinite form for no object or an indefinite object, and a definite form for a specific third-person object. Lenni, menni and jönni only have indefinite drills here.</p>
+<p>Rate each answer. Again puts it back into practice. Got it schedules reviews after 1, 3, 7, 14 and 30 days. The four drill modes share progress per form. This browser saves your practice separately from Anki. Keep this file in the same place. Moving it or clearing browser data may reset progress.</p></details></section><section id=xmas><small>December 25 • Family conversation</small><h1>Boldog karácsonyt!</h1>
+<p>Start with everyone, then ask one nephew to show you a card. Follow what he points to.</p>
+<div id=sheet></div><aside>Talking to one child? Use <b>akarsz</b>, <b>mutasd</b> and <b>te</b>. For the group use <b>akartok</b>, <b>mutassátok</b> and <b>ti</b>. A quick “you too” is <b>Neked is!</b> to one person or <b>Nektek is!</b> to several.</aside></section>
+<section hidden id=course><details><summary>How to use the year</summary><p>Study the Lessons section of Magyarul for five new lesson cards per day. The 73 units share one queue. Each has five vocabulary prompts and ten lines practiced in both directions. Reviews are extra. Keep the original Hungarian deck separate.</p><p>At five new cards a day, read one unit every five days. Try its whole scene aloud on day one. Hide the English on day three. On day five, give a different answer and ask a follow-up. Each translation is one possible answer. Accept natural alternatives. Scenes are practice scripts, including fictional details.</p><p>From month one, watch a short Hungarian clip each week. Try once without subtitles, then with Hungarian subtitles, then repeat two lines. By month three, add a page of easy reading each week. By month six, try five minutes of a show or a few pages at a time and summarize them to Dad. Increase the length as you understand more.</p><p>For a reading challenge anytime, skip to units 60–73. Cover the last answer and retell the scene. Ask Dad which expressions he would use himself.</p></details>
+<div class=bar><button onclick="go(-1)">←</button><select aria-label=Lesson id=sel onchange="render()"></select><button onclick="go(1)">→</button></div>
+<small id=days></small><h1 id=title></h1><div class=bar><button onclick="mode('')">Both</button><button onclick="mode('hideen')">Hungarian only</button><button onclick="mode('hidehu')">English only</button><button onclick="playAll()">Listen</button><button onclick="stopAudio()">Stop</button></div>
+<div id=lines></div><aside id=note></aside><h2>Five words and phrases</h2><div id=words></div></section><p id=voice></p>
+<script src="./data/lessons.js"></script>
+<script src="./data/verbs.js"></script>
+<script src="./assets/app.js"></script></body></html>

@@ -1,0 +1,84 @@
+# Magyarul
+
+Magyarul is a Hungarian practice app for everyday conversations. Start by asking a kid about their favorite Pokémon, talk through a bug in a game, or follow a short story in Hungarian. Each lesson pairs Hungarian lines with English translations you can hide.
+
+[Open the app locally](#run-locally) · [Download Magyarul for Anki](https://github.com/dvonjako/Drew-Magyarul/raw/refs/heads/main/downloads/Magyarul.apkg) · [Print the Christmas conversation sheet](downloads/Karacsony.pdf)
+
+## Try a five-minute session
+
+1. Open **73 lessons** and choose **Pokémon cards**. Read the exchange aloud.
+2. Select **English only** and try to ask “Which is the rarest?” Switch back to **Both** to check your answer.
+3. Open **Verbs** and choose *játszani* (to play). Practice **te** for one person and **ti** for a group.
+4. Ask a follow-up question in your own words.
+
+## What's included
+
+- 59 conversation units and 14 short readings with comprehension questions
+- 60 verbs and 1,236 forms across present and past tense, including definite and indefinite forms where applicable
+- Recall, pronoun recognition, gap fills, tense changes and tap-to-reveal tables
+- Optional speech playback when the browser has a Hungarian voice
+- Spaced review for verb drills, saved in this browser when local storage is available
+
+Progress stays in the current browser and origin. A downloaded copy and the hosted site have separate review histories. Anki scheduling is independent. The practice dialogues include fictional details and the translations are examples. The full curriculum has yet to receive independent native-speaker review.
+
+## One Anki deck
+
+[Download Magyarul.apkg](https://github.com/dvonjako/Drew-Magyarul/raw/refs/heads/main/downloads/Magyarul.apkg) and open it in Anki. Enable deck presets on a first import. Study **Magyarul** for seven new cards per day plus reviews, or expand it to choose a section.
+
+| Section | Cards | Suggested pace |
+| --- | ---: | --- |
+| Lessons → Conversations | 1,475 | Five lesson cards per day across both sections |
+| Lessons → Readings | 350 | Included in the lesson limit |
+| Verbs | 1,236 | Two forms per day |
+| Total | 3,061 | Seven per day |
+
+For short sessions, open **Verbs** on the site and choose a topic like Talking with family, Godot & programming, or Exercise & soccer. Try a mixed round or choose one verb. Website practice and Anki reviews are independent.
+
+## Run locally
+
+Download or clone the repository and open `index.html` in a browser. Keep the assets and data folders beside it. No build step, package installation or server is required.
+
+## GitHub Pages
+
+The site uses relative paths and includes a .nojekyll file. To deploy from the repository root, choose **Settings → Pages → Deploy from a branch → main → / (root)** and save. The expected address after deployment is [dvonjako.github.io/Drew-Magyarul](https://dvonjako.github.io/Drew-Magyarul/).
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page structure and navigation |
+| `assets/style.css` | Screen and print styles |
+| `assets/app.js` | Reader, speech, drills and review scheduling |
+| `data/lessons.js` | Ordered lessons, translations and notes |
+| `data/verbs.js` | Verb forms, example phrases and labels |
+| `downloads/` | Anki packages and printable sheet |
+
+## Verb references
+
+The new forms were cross-checked against Hungarian conjugation tables on Wiktionary. Examples include [mond](https://en.wiktionary.org/wiki/mond#Hungarian), [focizik](https://en.wiktionary.org/wiki/focizik#Hungarian), [dolgozik](https://en.wiktionary.org/wiki/dolgozik#Hungarian) and [javít](https://en.wiktionary.org/wiki/jav%C3%ADt#Hungarian). Example sentences still need native-speaker review.
+
+## Roadmap
+
+- Review Hungarian phrasing and acceptable alternatives with native speakers.
+- Add progress export and import across devices.
+- Expand practice to noun cases, possession and conditional forms.
+
+### Updating an existing collection
+
+Back up your collection first. Import the updated .apkg into the same profile. If you previously used the two packages, expand **How to import or upgrade** on the site for the three Browse searches. Existing cards keep their original decks until you move them with Change Deck. Choose to update notes only when newer. Leave scheduling import off and keep your own presets on subsequent imports. Check the import summary for unexpected additions. If you edit shared notes, compare them in a separate test profile first. A newer package can overwrite your changes.
+
+The site and GitHub link to the same package. After a curriculum update, copy the tested dist/Magyarul.apkg into downloads/ before publishing. For a newer build, open **Actions → Build Anki decks**, select the successful run for the desired commit and download its artifact. Extract the ZIP before importing. The workflow must first be pushed and run on GitHub.
+
+### Building decks locally
+
+Use Python 3.13 in an isolated environment with Anki 25.9.2. From the repository root run
+
+```powershell
+python -m pip install anki==25.9.2
+python decks.py
+python test_decks.py
+```
+
+After intentional content edits, run `python decks.py --record` and review the changes to `data/revisions.json` alongside the curriculum. Run both checks again. Commit the revisions with the edits so repeat builds use the same timestamps. The package in `dist/` is generated locally using disposable collections. CSS edits alone do not trigger the workflow.
+
+The source packages in baseline/ are inputs for the builder. Use the combined download above for study.
