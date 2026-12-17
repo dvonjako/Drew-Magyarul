@@ -19,7 +19,7 @@ Use Library to explore the full conversations and Read for stories. Seasonal ext
 - 59 conversation units and 14 short readings with comprehension questions
 - 60 verbs and 1,236 forms across present and past tense, including definite and indefinite forms where applicable
 - Recall, pronoun recognition, gap fills, tense changes and tap-to-reveal tables
-- Optional speech playback when the browser has a Hungarian voice
+- Hungarian MP3 playback for every lesson line, with no installed voice required
 - Spaced review for verb drills, saved in this browser when local storage is available
 
 Progress stays in the current browser and origin. A downloaded copy and the hosted site have separate review histories. Anki scheduling is independent. The practice dialogues include fictional details and the translations are examples. The full curriculum has yet to receive independent native-speaker review.
@@ -90,3 +90,10 @@ python test_decks.py
 After intentional content edits, run `python decks.py --record` and review the changes to `data/revisions.json` alongside the curriculum. Run both checks again. Commit the revisions with the edits so repeat builds use the same timestamps. The package in `dist/` is generated locally using disposable collections. CSS edits alone do not trigger the workflow.
 
 The source packages in baseline/ are inputs for the builder. Use the combined download above for study.
+
+
+## Hungarian audio
+
+Tap ▶ to play a line or tap again to stop. Listen plays a full scene in order. Keep the audio folder beside index.html for offline use. The clips are synthetic speech generated locally with [Piper's Hungarian Imre voice](https://huggingface.co/rhasspy/piper-voices/blob/main/hu/hu_HU/imre/medium/MODEL_CARD). No browser voices, accounts, or speech service are required.
+
+For new lines, install piper-tts==1.9.2 and lameenc. Save hu_HU-imre-medium.onnx and its .onnx.json sidecar as dist/imre.onnx and dist/imre.onnx.json. Run python generate_audio.py and python build_site.py. Commit assets/audio.js and the new MP3s. Existing clips are reused by text hash.

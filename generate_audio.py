@@ -1,0 +1,53 @@
+"""Generate the offline Hungarian phrase library with Piper's hu_HU-imre-medium."""
+from pathlib import Path
+from hashlib import sha256
+import json
+
+
+def phrases(root):
+    text = (root / "data/lessons.js").read_text(encoding="utf-8-sig")
+    lessons = json.JSONDecoder().raw_decode(text.split("=", 1)[1].strip())[0]
+    lines = [hu for _, pairs, _ in lessons for hu, *_ in pairs]
+    extra = (root/"data/extra.js").read_text(encoding="utf8").split("=",1)[1]
+    lines.extend(pair[0] for pair in json.JSONDecoder().raw_decode(extra.strip())[0])
+    return {line: sha256(line.encode()).hexdigest()[:16] for line in lines}
+
+
+def generate():
+    import lameenc
+    import onnxruntime as ort
+    from piper_tts import PiperVoice, SynthesisConfig
+    from piper_tts.config import PiperConfig
+
+    root = Path(__file__).resolve().parent
+    folder = root / "audio"
+    folder.mkdir(exist_ok=True)
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = 3
+    session = ort.InferenceSession(str(root/"dist/imre.onnx"), options, providers=["CPUExecutionProvider"])
+    config = PiperConfig.from_dict(json.loads((root/"dist/imre.onnx.json").read_text(encoding="utf8")))
+    voice = PiperVoice(session, config)
+    settings = SynthesisConfig(length_scale=1.10, noise_scale=.5, noise_w_scale=.333)
+    index = phrases(root)
+    print(len(index), "unique lines", flush=True)
+    for n,(line,key) in enumerate(index.items()):
+        path = folder / (key+".mp3")
+        if path.exists():
+            continue
+        encoder = lameenc.Encoder()
+        encoder.set_in_sample_rate(config.sample_rate)
+        encoder.set_channels(1)
+        encoder.set_bit_rate(64)
+        encoder.set_quality(2)
+        pcm = b"".join(chunk.audio_int16_bytes for chunk in voice.synthesize(line, settings))
+        if not pcm or not any(pcm):
+            raise ValueError(line)
+        audio = encoder.encode(pcm + bytes(8800)) + encoder.flush()
+        path.write_bytes(audio)
+        if n%100==0:
+            print(n, line, len(audio), flush=True)
+    (root/"assets/audio.js").write_text("const clips = "+json.dumps(index,ensure_ascii=False,indent=1)+";\n",encoding="utf8")
+
+
+if __name__ == "__main__":
+    generate()

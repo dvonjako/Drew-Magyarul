@@ -2,6 +2,8 @@
 from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
+import json
+from generate_audio import phrases
 
 
 def build(source, output):
@@ -14,11 +16,20 @@ def build(source, output):
         digest = sha256(content).hexdigest()[:16]
         return f"{name}?v={digest}"
 
+    index = phrases(source)
+    manifest = (source/"assets/audio.js").read_text(encoding="utf8").split("=",1)[1]
+    if json.JSONDecoder().raw_decode(manifest.strip())[0] != index:
+        raise ValueError("Refresh the Hungarian audio with generate_audio.py")
+    (output/"audio").mkdir(exist_ok=True)
+    for key in index.values():
+        name = f"audio/{key}.mp3"
+        copyfile(source/name, output/name)
+
     art = asset("assets/city.svg")
     css = (source / "assets/style.css").read_bytes()
     css = css.replace(b"url(city.svg)", f"url({Path(art).name})".encode())
     html = (source / "index.html").read_text(encoding="utf8")
-    for name in ("assets/style.css", "assets/guide.js", "assets/path.js", "assets/app.js", "data/verbs.js", "data/lessons.js"):
+    for name in ("assets/style.css", "assets/guide.js", "assets/path.js", "assets/audio.js", "data/extra.js", "assets/app.js", "data/verbs.js", "data/lessons.js"):
         url = asset(name, css if name.endswith(".css") else None)
         if f"./{name}" not in html:
             raise ValueError(f"Missing site reference to {name}")

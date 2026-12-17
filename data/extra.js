@@ -1,0 +1,1 @@
+const extraLines = [["Egy kicsit lassabban, kérlek!","A little slower, please!"],["Mit jelent az, hogy „ritka”?","What does “rare” mean?"],["Megmutatod még egyszer?","Will you show me one more time?"]];

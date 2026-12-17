@@ -1,56 +1,45 @@
 const $=x=>document.getElementById(x);
-const synth=window.speechSynthesis;
-let playback=0;
-function hungarianVoice(){
- const list=synth?.getVoices() || [];
- return list.find(v=>v.localService && /^hu(-|_|$)/i.test(v.lang))
-     || list.find(v=>/^hu(-|_|$)/i.test(v.lang));
-}
+// Keep one media element for the entire queue, including on mobile Safari.
+const player=new Audio();
+player.preload='none';
+let playback=0,playingButton=null;
 function stopAudio(){
  playback++;
- synth?.cancel();
+ player.onended=player.onerror=null;
+ player.pause();
+ if(playingButton){
+   playingButton.removeAttribute('aria-pressed');
+   playingButton=null;
+ }
  $('voice').hidden=true;
 }
 function playLines(lines,button){
+ const toggle=button===playingButton;
  stopAudio();
+ if(toggle)return;
  const token=playback;
- const status=$('voice');
- function message(text){
+ playingButton=button;
+ button.setAttribute('aria-pressed','true');
+ function fail(){
    if(token!==playback)return;
+   stopAudio();
+   const status=$('voice');
    button.closest('.row,.bar').after(status);
-   status.textContent=text;
+   status.textContent='Audio couldn’t load. Check your connection or offline files and tap Play again.';
    status.hidden=false;
  }
- if(!synth || !window.SpeechSynthesisUtterance){
-   message('This browser doesn’t support speech playback. Try another browser or practise aloud with the text.');
-   return;
- }
- function start(retry){
+ function next(i){
    if(token!==playback)return;
-   const voice=hungarianVoice();
-   if(!voice){
-     if(retry){
-       message('Checking for Hungarian voices…');
-       setTimeout(()=>start(false),800);
-     }else{
-       message('No Hungarian voice found. Add a Hungarian text-to-speech voice in your device’s speech settings, then press Play again. You can also continue by reading aloud.');
-     }
-     return;
-   }
-   status.hidden=true;
-   function next(i){
-     if(token!==playback || i>=lines.length)return;
-     const utterance=new SpeechSynthesisUtterance(lines[i]);
-     utterance.lang='hu-HU';
-     utterance.voice=voice;
-     utterance.rate=.86;
-     utterance.onend=()=>next(i+1);
-     utterance.onerror=()=>message('Hungarian playback stopped. Check your device’s speech settings and try again.');
-     synth.speak(utterance);
-   }
-   next(0);
+   if(i===lines.length){stopAudio();return}
+   const key=clips[lines[i]];
+   if(!key){fail();return}
+   player.onended=()=>next(i+1);
+   player.onerror=fail;
+   player.src='./audio/'+key+'.mp3';
+   player.play().catch(fail);
  }
- start(true);
+ // Start synchronously from the tap, without a network or voice lookup first.
+ next(0);
 }
 function playAll(button){
  playLines(data[+$('sel').value][1].slice(5).map(pair=>pair[0]),button);
@@ -137,7 +126,7 @@ remember(page,select.value);
 let j=+select.value,[t,a,h]=data[j];$('days').textContent=(j<59?'Conversation':'Short reading');$('title').textContent=t;$('note').textContent=h;$('lines').replaceChildren();$('words').replaceChildren();a.forEach((x,i)=>row($(i<5?'words':'lines'),x))}
 
 let a=data[0][1],b=data[1][1],c=data[2][1];
-for(let [t,arr] of [['Open a present',[a[5],a[7],a[8],a[9],a[10]]],['Ask about their collection',[a[11],a[12],a[13],a[14],b[9],b[11]]],['Play a round',[b[13],c[5],c[7],c[8],c[12],c[13]]],['If they talk too fast',[['Egy kicsit lassabban, kérlek!','A little slower, please!'],['Mit jelent az, hogy „ritka”?','What does “rare” mean?'],['Megmutatod még egyszer?','Will you show me one more time?']]]]){let h=document.createElement('h2');h.textContent=t;$('sheet').append(h);arr.forEach(x=>row($('sheet'),x))}
+for(let [t,arr] of [['Open a present',[a[5],a[7],a[8],a[9],a[10]]],['Ask about their collection',[a[11],a[12],a[13],a[14],b[9],b[11]]],['Play a round',[b[13],c[5],c[7],c[8],c[12],c[13]]],['If they talk too fast',extraLines]]){let h=document.createElement('h2');h.textContent=t;$('sheet').append(h);arr.forEach(x=>row($('sheet'),x))}
 
 
 const topics = {
