@@ -104,6 +104,7 @@ function navigate(target,unit){
   render();
  }
  if(id==='today')home();
+ if(id==='numbers')showRange(numberRange);
  if(id==='verbs'&&!staged)opt();
  window.scrollTo(0,0);
  const heading=$(id).querySelector('h1');

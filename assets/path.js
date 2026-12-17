@@ -66,7 +66,10 @@ function showWeek(w){
  $('weekGoal').textContent=weeks[w][1];
  for(let i=w*7;i<w*7+7;i++){
   const button=document.createElement('button');
-  button.textContent=(completed.includes(i)?'✓ ':'')+dayTitle(i);
+  const badge=document.createElement('span');
+  badge.textContent=completed.includes(i)?'✓':String(i+1).padStart(2,'0');
+  button.setAttribute('aria-label',dayTitle(i)+(completed.includes(i)?', completed':''));
+  button.append(badge,journey[i].title);
   if(i===currentDay)button.setAttribute('aria-current','step');
   button.onclick=()=>startDay(i);
   list.append(button);
@@ -80,6 +83,7 @@ function refreshPath(){
  $('dayTitle').textContent=first<0&&!resume?'Revisit a day':day.title;
  $('dayHint').textContent=first<0&&!resume?'Choose any session below.':day.theme;
  $('intro').textContent=resume?'Resume day '+(currentDay+1)+' →':first<0?'Replay day 1 →':'Start day '+(currentDay+1)+' →';
+ $('pathProgress').value=completed.length;
  $('progressText').textContent=completed.length+' of 56 days complete';
  $('week').value=day.week;
  showWeek(day.week);

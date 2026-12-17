@@ -129,3 +129,75 @@ main>section#verbs{max-width:1120px}
 #activity .row{font-size:20px}
 #sceneLink{border:none;background:none;color:var(--accent);padding-left:0}
 @media(max-width:680px){.plan{padding:18px}#weekList button{text-align:left;width:100%}.copy h1{font-size:38px}.copy p{font-size:16px}}
+
+/* Daily highlights */
+.spotlights,.numLayout{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(270px,1fr);gap:20px}
+.spotlights .hero:before{background-size:auto 100%;background-position:right bottom;mask-image:linear-gradient(to right,transparent 32%,black 65%)}
+.spotlights .copy{padding:clamp(28px,4vw,50px)}
+.spotlights h1{font-size:clamp(42px,4.7vw,64px);max-width:10ch;text-wrap:balance}
+.numberSpot{position:relative;display:flex;flex-direction:column;align-items:start;text-align:left;justify-content:space-between;padding:30px;border:none;border-radius:32px;background:linear-gradient(140deg,#fff1cb,#ffb08e);color:#53251d;overflow:hidden;isolation:isolate}
+.numberSpot small{color:#803c25}
+.numberSpot strong{font-size:clamp(22px,2vw,29px);letter-spacing:-.04em;line-height:1.1;margin-bottom:6px}
+.numberSpot>span:last-child{font-weight:500;margin-top:0}
+.digits{display:flex;justify-content:center;align-items:center;margin:auto;width:100%;min-height:155px;perspective:600px}
+.digits i{color:#672d20;display:grid;place-items:center;font:bold 64px/1 Georgia;width:32%;max-width:95px;aspect-ratio:.79;border-radius:18%;background:linear-gradient(150deg,#fffef8,#ffe9be);box-shadow:inset 0 -4px #bd663e24,0 12px 20px #7d341732;transform:rotate(-17deg) translateY(7px);transition:transform .48s cubic-bezier(.18,.86,.3,1.4)}
+.digits i:nth-child(2){background:linear-gradient(155deg,#ff866b,#c83529);color:white;transform:translateY(-12px);z-index:1;margin:0 -4%}
+.digits i:last-child{transform:rotate(16deg) translateY(8px);color:white;background:linear-gradient(145deg,#329786,#095c51)}
+.numberSpot:hover i:first-child{transform:translateX(-9px) rotate(-22deg)}
+.numberSpot:hover i:nth-child(2){transform:translateY(-20px) rotate(4deg)}
+.numberSpot:hover i:last-child{transform:translateX(9px) rotate(24deg)}
+.dark .numberSpot{background:linear-gradient(145deg,#47394e,#704038);color:#fff5dd}
+.dark .numberSpot small{color:#ffceb8}
+.plan{position:relative;border-radius:28px;padding:30px}
+#pathProgress{accent-color:var(--accent);margin-left:16px;height:8px;width:115px;vertical-align:middle}
+#weekList{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:23px}
+#weekList button{display:flex;flex-direction:column;align-items:flex-start;gap:15px;text-align:left;padding:15px 12px;line-height:1.25;font-size:14px;background:var(--bg);border:0;overflow-wrap:anywhere}
+#weekList button[aria-current]{background:var(--accent);color:var(--on)}
+#weekList span{display:grid;place-items:center;background:var(--paper);color:var(--ink);border-radius:50%;width:33px;height:33px;font-size:13px;font-weight:700}
+#weekList [aria-current] span{background:var(--on);color:var(--accent)}
+#weekGoal{margin:4px 0}
+main>section#numbers{max-width:1100px}
+.numLayout{grid-template-columns:1fr 1fr;margin-top:26px;align-items:start}
+.numLayout>div{min-width:0}
+#numFace,#numPanel{background:var(--paper);border-radius:28px;padding:30px;box-shadow:var(--shade)}
+#numFace{text-align:center;background:var(--sky);overflow-wrap:anywhere}
+#numFace .bar,#numActions{justify-content:center}
+#numeral{font-size:clamp(44px,6vw,82px);font-weight:750;letter-spacing:-.06em;line-height:1.2;margin-top:22px;font-variant-numeric:tabular-nums}
+#numWord{font:normal clamp(25px,3vw,38px)/1.2 Georgia;letter-spacing:-.025em;margin:8px 0 20px}
+#numHint{margin:16px 0 0}
+#numCaption{font-size:24px;margin:0 0 22px}
+#numList{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px}
+#numList button{padding:12px 4px;font-size:16px;font-variant-numeric:tabular-nums}
+#numList:has(button:nth-child(14):last-child),#numList:has(button:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
+#numList button.active{opacity:1}
+#numResult:empty{display:none}
+#numPanel .bar:has(#numExit[hidden]){display:none}
+@media(max-width:950px){
+#weekList{grid-template-columns:repeat(4,minmax(0,1fr))}
+.spotlights{grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr)}
+.spotlights .hero:before{background-size:105% auto;mask-image:linear-gradient(to right,transparent 36%,black 84%)}
+.numberSpot{padding:22px}
+.digits i{font-size:48px}
+}
+@media(max-width:720px){
+.spotlights,.numLayout{grid-template-columns:1fr;gap:14px}
+.spotlights .hero:before{background-size:100% auto;background-position:right bottom;mask-image:none}
+.spotlights .copy{padding:24px 22px 43vw}
+.spotlights h1{max-width:100%;font-size:38px}
+.numberSpot{border-radius:23px;min-height:135px;justify-content:center;gap:4px;padding:20px 40% 20px 18px}
+.numberSpot small{display:none}
+.numberSpot strong{font-size:21px}
+.numberSpot>span:last-child{font-size:13px}
+.digits{position:absolute;width:34%;right:5%;top:0;bottom:0;min-height:0}
+.digits i{font-size:clamp(26px,7vw,40px);max-width:60px}
+#weekList{grid-template-columns:repeat(2,minmax(0,1fr))}
+#weekList button{gap:8px;padding:12px}
+#weekList button:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+.plan,#numFace,#numPanel{padding:18px}
+#pathProgress{width:64px;margin-left:7px}
+#ranges{gap:5px}
+#ranges button{padding:9px 11px;font-size:14px}
+#numActions{margin-bottom:0}
+#numList{grid-template-columns:repeat(4,minmax(0,1fr))}
+#numList button{font-size:15px}
+}

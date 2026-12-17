@@ -1,16 +1,19 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Magyarul • Everyday Hungarian</title>
 <link rel="stylesheet" href="./assets/style.css"><body>
 <header><button class="brand" data-page="today">Magyarul<i>.</i></button>
-<nav aria-label="Main"><button data-page="today">Today</button><button id=lesson data-page="course">Library</button><button id=openverbs data-page="verbs">Practice</button><button data-page="read">Read</button></nav>
+<nav aria-label="Main"><button data-page="today">Today</button><button id=lesson data-page="course">Library</button><button id=openverbs data-page="verbs">Practice</button><button data-page="numbers">Numbers</button><button data-page="read">Read</button></nav>
 <button id=theme aria-label="Toggle dark mode" title="Toggle theme">☾</button></header>
 <main>
 <section id=today>
-<div class=hero>
+<div class=spotlights><div class=hero>
 <div class=copy><small id=dayLabel></small>
 <h1 id=dayTitle>Say hello</h1><p id=dayHint></p>
 <button class=active id=intro>Start day 1 →</button></div></div>
+<button class=numberSpot data-page=numbers><small>Numbers　 /　 Számok</small>
+<span class=digits aria-hidden=true><i>1</i><i>2</i><i>3</i></span>
+<strong>Count in Hungarian</strong><span>Zero to a million　↗</span></button></div>
 <div class=plan>
-<small id=progressText></small>
+<small id=progressText></small><progress id=pathProgress max=56 value=0 aria-label="Course completion"></progress>
 <p id=finished role=status></p><span id=pathNotice></span>
 <div class=bar><h2>Your week</h2><select id=week aria-label="Choose a week"></select></div>
 <p id=weekGoal></p><div id=weekList></div></div>
@@ -25,15 +28,45 @@
 <details><summary>Seasonal extras</summary><div class=bar><button id=quick data-page=xmas>Christmas conversation sheet</button></div></details>
 <div class="download">
 <a href="./downloads/Magyarul.apkg" download>↓ Download Magyarul for Anki</a>
-<span>3,061 cards · 7 new per day</span>
+<span>3,176 cards · 8 new per day</span>
 </div>
 <details class="install"><summary>How to import or upgrade</summary>
-<p>Open the file in Anki. On a first import, enable deck presets. Study Magyarul for five lesson cards and two verb forms per day, or expand it to choose Conversations, Readings or Verbs.</p>
+<p>Open the file in Anki. On a first import, enable deck presets. Study Magyarul for five lesson cards, two verb forms and one number per day, or expand it to choose Conversations, Readings, Verbs or Numbers.</p>
 <p>Already imported the separate decks? Back up first. Import in the same profile with scheduling off and update only newer notes. Existing cards stay in their old decks. In Browse, use Change Deck on these searches to group them without resetting reviews.</p>
 <ul><li><code>deck:"Magyarul Verbs"</code> → Magyarul → Verbs</li>
 <li><code>deck:Magyarul tag:Magyarul::U* -Unit:6* -Unit:7*</code> → Magyarul → Lessons → Conversations</li>
 <li><code>deck:Magyarul tag:Magyarul::U* (Unit:6* OR Unit:7*)</code> → Magyarul → Lessons → Readings</li></ul>
-<p>Check that the parent allows seven new cards per day, Lessons five and Verbs two. Your website progress stays separate.</p></details>
+<p>Check that the parent allows eight new cards per day, Lessons five, Verbs two and Numbers one. Your website progress stays separate.</p></details>
+</section>
+<section id=numbers hidden>
+<small>Számok　 /　 Hungarian numbers</small>
+<h1>Count in Hungarian</h1>
+<div class=bar id=ranges aria-label="Number ranges"></div>
+<div class=numLayout>
+<div>
+<div id=numFace>
+<small id=numPrompt></small>
+<div id=numeral></div>
+<h2 lang=hu id=numWord></h2>
+<div class=bar><button id=numPlay>▶　Listen</button></div>
+<p id=numHint></p>
+</div>
+<div class=bar id=numActions>
+<button id=numPrev aria-label="Previous number">←</button><button id=numNext aria-label="Next number">→</button>
+<button id=numQuiz class=active>Listening quiz →</button>
+</div>
+</div>
+<div id=numPanel>
+<h2 id=numCaption>Choose a number</h2>
+<div id=numList></div>
+<p id=numResult role=status></p>
+<div class=bar><button id=numAdvance class=active hidden>Next →</button><button id=numExit hidden>Back to chart</button></div>
+</div>
+</div>
+<details><summary>How Hungarian numbers fit together</summary>
+<p>Count <b>egy, kettő, három</b>. Before a noun, use <b>két</b> and keep the noun singular, as in <b>két alma</b> (two apples).</p>
+<p>Ten is <b>tíz</b>, but eleven is <b>tizenegy</b>. Twenty is <b>húsz</b>, but twenty-one is <b>huszonegy</b>. From thirty on, add the ones directly, as in <b>harmincöt</b> (35).</p>
+<p>Build larger numbers with <b>száz</b> (hundred) and <b>ezer</b> (thousand). The last group covers selected milestones.</p></details>
 </section>
 <section id=daily hidden>
 <small id=dailyLabel></small><progress id=dailyMeter max=1 aria-label="Session progress"></progress>
@@ -73,4 +106,6 @@
 <script src="./assets/path.js"></script>
 <script src="./data/extra.js"></script>
 <script src="./assets/audio.js"></script>
-<script src="./assets/app.js"></script></body></html>
+<script src="./data/numbers.js"></script>
+<script src="./assets/app.js"></script>
+<script src="./assets/numbers.js"></script></body></html>

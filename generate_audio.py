@@ -10,6 +10,8 @@ def phrases(root):
     lines = [hu for _, pairs, _ in lessons for hu, *_ in pairs]
     extra = (root/"data/extra.js").read_text(encoding="utf8").split("=",1)[1]
     lines.extend(pair[0] for pair in json.JSONDecoder().raw_decode(extra.strip())[0])
+    numbers = (root/"data/numbers.js").read_text(encoding="utf8").split("=",1)[1]
+    lines.extend(row[1] for row in json.JSONDecoder().raw_decode(numbers.strip())[0])
     return {line: sha256(line.encode()).hexdigest()[:16] for line in lines}
 
 

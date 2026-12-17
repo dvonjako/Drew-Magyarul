@@ -24,16 +24,21 @@ Use Library to explore the full conversations and Read for stories. Seasonal ext
 
 Progress stays in the current browser and origin. A downloaded copy and the hosted site have separate review histories. Anki scheduling is independent. The practice dialogues include fictional details and the translations are examples. The full curriculum has yet to receive independent native-speaker review.
 
+## Numbers
+
+Tap a numeral to hear it, then take a five-question listening quiz. The chart covers 0–100, the hundreds through 1,000 and selected milestones up to a million. See [Catch Budapest](https://www.catchbudapest.com/hungarian-numbers/) and [Omniglot](https://www.omniglot.com/language/numbers/hungarian.htm) for more examples. The Numbers subdeck includes audio on the back. Existing users can set the parent limit to eight new cards to include one daily number, or study Numbers separately.
+
 ## One Anki deck
 
-[Download Magyarul.apkg](https://github.com/dvonjako/Drew-Magyarul/raw/refs/heads/main/downloads/Magyarul.apkg) and open it in Anki. Enable deck presets on a first import. Study **Magyarul** for seven new cards per day plus reviews, or expand it to choose a section.
+[Download Magyarul.apkg](https://github.com/dvonjako/Drew-Magyarul/raw/refs/heads/main/downloads/Magyarul.apkg) and open it in Anki. Enable deck presets on a first import. Study **Magyarul** for eight new cards per day plus reviews, or expand it to choose a section.
 
 | Section | Cards | Suggested pace |
 | --- | ---: | --- |
 | Lessons → Conversations | 1,475 | Five lesson cards per day across both sections |
 | Lessons → Readings | 350 | Included in the lesson limit |
 | Verbs | 1,236 | Two forms per day |
-| Total | 3,061 | Seven per day |
+| Numbers | 115 | One number per day |
+| Total | 3,176 | Eight per day |
 
 For short sessions, open **Practice** on the site and choose a topic like Talking with family, Work & technology, or Sports & leisure. Try a mixed round or choose one verb. Website practice and Anki reviews are independent.
 

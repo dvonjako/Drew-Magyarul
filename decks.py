@@ -69,6 +69,10 @@ def curriculum():
                 hint = (f"<b>{meaning}</b><br>{hint}<hr><b>{split}</b><br>{why}"
                         f"<br><br>{reason}<br><br><b>Compare</b><br>{contrast}")
                 put(1, guid, [person+" + "+inf, ans, labels[k], "to "+en+" · ___ "+cue, hint, ans])
+    for number, word, hint, guid in array(read("numbers.js")):
+        clip = hashlib.sha256(word.encode()).hexdigest()[:16]+".mp3"
+        put(0, guid, [f"{number:,}", word, "Numbers", "Say the number in Hungarian",
+                      f"[sound:{clip}]<br>{escape(hint)}", word])
     return decks
 
 
@@ -108,6 +112,8 @@ def build_sections(decks, revisions, output, stamp):
                                 tense, form = fields[2].split()[::2]
                                 note.tags = [f"Form::{form}", f"Person::{person}",
                                              f"Tense::{tense}", f"Verb::{verb}"]
+                            if fields[2] == "Numbers":
+                                note.tags = ["Numbers"]
                             col.add_note(note, deck_id)
                             last_due += 1
                             col.db.execute("update cards set due=? where nid=?", last_due, note.id)
@@ -139,19 +145,33 @@ def build(decks, revisions, output, stamp):
                 manager.save(deck)
             parent = manager.get(main)
             preset = manager.add_config("Magyarul daily", clone_from=manager.config_dict_for_deck_id(main))
-            preset["new"]["perDay"] = 7
+            preset["new"]["perDay"] = 8
             manager.save(preset)
             parent["conf"] = preset["id"]
             manager.save(parent)
+            number_id = manager.id("Magyarul::Numbers")
+            numbers = manager.get(number_id)
+            config = manager.add_config("Magyarul numbers", clone_from=preset)
+            config["new"]["perDay"] = 1
+            manager.save(config)
+            numbers["conf"] = config["id"]
+            manager.save(numbers)
+            for _, word, _, _ in array(read("numbers.js")):
+                filename = hashlib.sha256(word.encode()).hexdigest()[:16]+".mp3"
+                col.media.add_file(str(ROOT/"audio"/filename))
             # Use the original curriculum units, keeping each card's due position.
             sections = {"Conversations": [], "Readings": []}
             for cid, fields in col.db.all("select cards.id,flds from cards join notes on nid=notes.id where did=?", main):
-                unit = int(fields.split(chr(31))[2].split()[0])
+                unit_name = fields.split(chr(31))[2]
+                if unit_name == "Numbers":
+                    col.set_deck([cid], number_id)
+                    continue
+                unit = int(unit_name.split()[0])
                 sections["Conversations" if unit < 60 else "Readings"].append(cid)
             for section, ids in sections.items():
                 col.set_deck(ids, manager.id_for_name(lessons+"::"+section))
             col.export_anki_package(out_path=str((output / "Magyarul.apkg").resolve()),
-                options=ExportAnkiPackageOptions(with_deck_configs=True), limit=None)
+                options=ExportAnkiPackageOptions(with_deck_configs=True, with_media=True), limit=None)
         finally:
             col.close()
 

@@ -29,7 +29,7 @@ def build(source, output):
     css = (source / "assets/style.css").read_bytes()
     css = css.replace(b"url(city.svg)", f"url({Path(art).name})".encode())
     html = (source / "index.html").read_text(encoding="utf8")
-    for name in ("assets/style.css", "assets/guide.js", "assets/path.js", "assets/audio.js", "data/extra.js", "assets/app.js", "data/verbs.js", "data/lessons.js"):
+    for name in ("downloads/Magyarul.apkg", "assets/style.css", "assets/guide.js", "assets/path.js", "assets/audio.js", "data/extra.js", "assets/numbers.js", "data/numbers.js", "assets/app.js", "data/verbs.js", "data/lessons.js"):
         url = asset(name, css if name.endswith(".css") else None)
         if f"./{name}" not in html:
             raise ValueError(f"Missing site reference to {name}")

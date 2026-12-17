@@ -31,3 +31,7 @@ The Today page opens introductions, with Christmas still in the navigation. The 
 ## Eight-week path
 
 Today follows assets/path.js. Lesson references are one-based and turn offsets start at 5. Days are self-paced sessions. Completion and the last unfinished step use magyarulDaily1 and dailyResume. The Library and independent Anki schedule still use the original data. The optional seasonal sheet is under Seasonal extras. The home illustration is assets/city.svg.
+
+## Numbers
+
+data/numbers.js supplies numeral, Hungarian word, teaching hint and stable GUID. Run generate_audio.py before rebuilding the deck when adding words. The Numbers subdeck embeds the same MP3s used by the listening quiz. Default daily limits are 5 lessons, 1 number and 2 verbs. Test new imports and upgrades in disposable profiles.

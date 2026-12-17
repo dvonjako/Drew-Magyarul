@@ -1,4 +1,4 @@
-﻿from decks import ROOT, PACKAGES, Collection, TemporaryDirectory, Path, build, curriculum, load, json, read
+from decks import ROOT, PACKAGES, Collection, TemporaryDirectory, Path, build, curriculum, load, json, read
 import time
 
 
@@ -18,14 +18,18 @@ def test_updates():
             load(fresh, package)
             assert not fresh.db.scalar("select count(*) from revlog")
             assert not fresh.db.scalar("select count(*) from cards where type != 0")
-            for suffix, count, limit in [("",0,7), ("::Lessons",0,5),
+            for suffix, count, limit in [("",0,8), ("::Numbers",115,1), ("::Lessons",0,5),
                     ("::Lessons::Conversations",1475,5), ("::Lessons::Readings",350,5),
                     ("::Verbs",len(decks[1]),2)]:
                 did = fresh.decks.id_for_name("Magyarul"+suffix)
                 assert fresh.decks.config_dict_for_deck_id(did)["new"]["perDay"] == limit
                 assert fresh.db.scalar("select count(*) from cards where did=?",did) == count
+            for fields in decks[0].values():
+                if fields[2] == "Numbers":
+                    name = fields[4].split("]")[0].split(":")[1]
+                    assert (Path(fresh.media.dir()) / name).stat().st_size > 0
             fresh.decks.select(fresh.decks.id_for_name("Magyarul"))
-            assert fresh.sched.counts()[0] == 7
+            assert fresh.sched.counts()[0] == 8
         finally:
             fresh.close()
         for i, name in enumerate(PACKAGES):
