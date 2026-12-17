@@ -81,7 +81,15 @@ function home(){
   if(saved && data[saved]) $(id).textContent='Resume · '+data[saved][0];
  }
 }
+const explore=$('explore');
+document.addEventListener('click',e=>{if(!explore.contains(e.target))explore.open=false});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&explore.open){explore.open=false;explore.querySelector('summary').focus()}
+});
+explore.addEventListener('focusout',e=>{if(e.relatedTarget&&!explore.contains(e.relatedTarget))explore.open=false});
 function navigate(target,unit){
+ explore.open=false;
+ explore.classList.toggle('selected',!!explore.querySelector('[data-page="'+target+'"]'));
  stopAudio();
  page=target;
  const id=page==='read'?'course':page;

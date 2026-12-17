@@ -23,10 +23,12 @@ def phrases(root):
     study = (root/"data/study.js").read_text(encoding="utf8").split("=",1)[1]
     groups = json.JSONDecoder().raw_decode(study.strip())[0]
     lines.extend(row[0] for group in groups.values() for row in group)
+    entries = (root/"data/endings.js").read_text(encoding="utf8").split("=",1)[1]
+    for entries_group in json.JSONDecoder().raw_decode(entries.strip())[0].values():
+        lines.extend(entry[0] for entry in entries_group)
     verbs = (root/"data/verbs.js").read_text(encoding="utf8").split("=",1)[1]
     for inf, _, rows, *_ in json.JSONDecoder().raw_decode(verbs.strip())[0]:
-        if inf == "olvasni":
-            lines.extend(word for row in rows for word in row)
+        lines.extend(word for row in rows for word in row)
     return {line: clip_id(line) for line in lines}
 
 

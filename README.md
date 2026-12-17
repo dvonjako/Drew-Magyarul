@@ -106,3 +106,7 @@ For new lines, install piper-tts==1.9.2 and lameenc. Save hu_HU-imre-medium.onnx
 ## Short courses and games
 
 Use Grammar to compare place endings or change the person, tense and object of olvasni. Everyday includes time, dates, money and four word groups. Alphabet saves practice marks in the current browser. Games offers Word Match and Suffix Challenge. All four sections share the bundled player. New content lives in data/study.js. After edits run generate_audio.py before build_site.py. Standalone number pronunciation overrides in generate_audio.py also determine the media filenames used by Anki.
+
+## Exploring endings
+
+Today, Practice and Grammar stay in the header. Explore opens the library, reading, numbers, alphabet, everyday topics and games. In Grammar, change the owner, the number of owned items and the case independently. Use the ending index to compare -am on nouns and verbs. These are curated examples, not a rule for every Hungarian word. The verb explorer uses the course’s present and past paradigms.

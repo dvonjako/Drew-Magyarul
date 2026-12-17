@@ -5,7 +5,12 @@
 <link rel="stylesheet" href="./assets/games.css">
 <body>
 <header><button class="brand" data-page="today">Magyarul<i>.</i></button>
-<nav aria-label="Main"><button data-page="today">Today</button><button id=lesson data-page="course">Library</button><button id=openverbs data-page="verbs">Practice</button><button data-page="numbers">Numbers</button><button data-page="read">Read</button><button data-page="grammar">Grammar</button><button data-page="everyday">Everyday</button><button data-page="alphabet">Alphabet</button><button data-page="games">Games</button></nav>
+<nav aria-label="Main"><button data-page="today">Today</button><button id=openverbs data-page="verbs">Practice</button><button data-page="grammar">Grammar</button>
+<details id=explore><summary>Explore</summary><div>
+<button id=lesson data-page="course">Library</button><button data-page="read">Read</button>
+<button data-page="alphabet">Alphabet</button><button data-page="numbers">Numbers</button>
+<button data-page="everyday">Everyday</button><button data-page="games">Games</button>
+</div></details></nav>
 <button id=theme aria-label="Toggle dark mode" title="Toggle theme">☾</button></header>
 <main>
 <section id=today>
@@ -29,7 +34,7 @@
 </div>
 <div class="studyLinks">
 <button data-page=alphabet>Á · Cs · Gy <span>Learn the sounds</span></button>
-<button data-page=grammar>ház + ban <span>Build a word</span></button>
+<button data-page=grammar>ház + ban <span>Explore endings</span></button>
 <button data-page=everyday>7:30 · fél nyolc <span>Everyday Hungarian</span></button>
 <button data-page=games>Word Match <span>Play two mini games</span></button></div>
 <div class=paths><small>Jump into a conversation</small>
@@ -108,7 +113,7 @@
 <section hidden id=course><details><summary>Using the library</summary><p>Choose any conversation or story. Hide English to test understanding, then hide Hungarian and try saying each line yourself. The Today tab follows a separate eight-week path. Anki reviews run independently.</p></details>
 <div class=bar><button aria-label="Previous lesson" id=prev onclick="go(-1)">←</button><select aria-label=Lesson id=sel onchange="turn(1)"></select><button aria-label="Next lesson" id=next onclick="go(1)">→</button></div>
 <small id=days></small><h1 id=title></h1><div class=bar><button onclick="mode('')">Both</button><button onclick="mode('hideen')">Hungarian only</button><button onclick="mode('hidehu')">English only</button><button onclick="playAll(this)">Listen</button><button onclick="stopAudio()">Stop</button></div>
-<div id=lines></div><aside id=note></aside><h2>Five words and phrases</h2><div id=words></div></section><section id="grammar" hidden><small>Grammar</small><h1>Build a word</h1><div id="labRoot"></div></section><section id="everyday" hidden><small>Everyday</small><h1>Everyday Hungarian</h1><div id="everyRoot"></div></section><section id="alphabet" hidden><small>Alphabet</small><h1>Hungarian alphabet</h1><div id="alphaRoot"></div></section><section id="games" hidden><small>Games</small><h1>Mini games</h1><div id="gameRoot"></div></section></main><div id=voice role=status hidden></div>
+<div id=lines></div><aside id=note></aside><h2>Five words and phrases</h2><div id=words></div></section><section id="grammar" hidden><small>Grammar</small><h1>Explore endings</h1><div id="labRoot"></div></section><section id="everyday" hidden><small>Everyday</small><h1>Everyday Hungarian</h1><div id="everyRoot"></div></section><section id="alphabet" hidden><small>Alphabet</small><h1>Hungarian alphabet</h1><div id="alphaRoot"></div></section><section id="games" hidden><small>Games</small><h1>Mini games</h1><div id="gameRoot"></div></section></main><div id=voice role=status hidden></div>
 <script src="./data/lessons.js"></script>
 <script src="./data/verbs.js"></script>
 <script src="./assets/guide.js"></script>
@@ -118,7 +123,7 @@
 <script src="./data/numbers.js"></script>
 <script src="./assets/app.js"></script>
 <script src="./assets/numbers.js"></script><script src="./data/study.js"></script>
-<script src="./assets/grammar.js"></script>
+<script src="./data/endings.js"></script><script src="./assets/grammar.js"></script>
 <script src="./assets/everyday.js"></script>
 <script src="./assets/alphabet.js"></script>
 <script src="./assets/games.js"></script>
