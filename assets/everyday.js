@@ -5,7 +5,7 @@
     Money: 'Ft stands for forint. Keep forint singular after a number, as in ötszáz forint. Before a noun, use két for two.',
     Greetings: 'Szia is informal. Try Jó napot when greeting someone you don’t know. Use Jó éjszakát when saying good night.',
     Home: 'Point to something in your room and name it. Then ask where it is. Hol van a kulcs? means “Where is the key?”',
-    Food: 'Practise ordering with Kérek… (“I’d like…”). The item changes form when it’s the object. Víz becomes vizet in Kérek vizet.',
+    Food: 'Practice ordering with Kérek… (“I’d like…”). The item changes form when it’s the object. Víz becomes vizet in Kérek vizet.',
     Town: 'Give directions with balra (left) and jobbra (right). Say the words as you trace a familiar route.'
   };
   $('everyRoot').innerHTML = `
@@ -44,7 +44,7 @@
     $('everyEnglish').textContent = meaning;
     $('everyWord').textContent = recallMode ? '' : word;
     $('everyReveal').hidden = !recallMode;
-    $('everyMode').textContent = recallMode ? 'Browse cards' : 'Practise recall';
+    $('everyMode').textContent = recallMode ? 'Browse cards' : 'Practice recall';
     $('everyMode').setAttribute('aria-pressed',recallMode);
     $('everyPrev').disabled = !index;
     $('everyNext').disabled = index === entries.length-1;

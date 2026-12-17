@@ -100,7 +100,12 @@ function showWeek(w){
   const badge=document.createElement('span');
   badge.textContent=completed.includes(i)?'✓':String(i+1).padStart(2,'0');
   button.setAttribute('aria-label',dayTitle(i)+(completed.includes(i)?', completed':''));
-  button.append(badge,journey[i].title);
+  const title=document.createElement('span');
+  title.className='dayName';
+  title.textContent=journey[i].title;
+  badge.className='dayBadge';
+  button.classList.toggle('done',completed.includes(i));
+  button.append(badge,title);
   if(i===currentDay)button.setAttribute('aria-current','step');
   button.onclick=()=>startDay(i);
   list.append(button);

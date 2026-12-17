@@ -10,6 +10,7 @@ function stopAudio(){
  player.pause();
  if(playingButton){
    playingButton.removeAttribute('aria-pressed');
+   if(playingButton.id==='listenScene')playingButton.textContent='▶ Listen';
    playingButton=null;
  }
  $('voice').hidden=true;
@@ -20,6 +21,7 @@ function playLines(lines,button){
  if(toggle)return;
  const token=playback;
  playingButton=button;
+ if(button.id==='listenScene')button.textContent='■ Stop';
  button.setAttribute('aria-pressed','true');
  function fail(){
    if(token!==playback)return;

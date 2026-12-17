@@ -16,14 +16,14 @@
  root.innerHTML=`<div class="bar" id="alphaTabs"></div>
  <div class="alphaLayout"><div id="alphaFace"></div>
  <div id="alphaShelf"><small id="alphaCount"></small>
- <progress id="alphaProgress" aria-label="Letters practised"></progress>
+ <progress id="alphaProgress" aria-label="Letters practiced"></progress>
  <p id="alphaTip"></p><div id="alphaKeys"></div>
  <div class="bar"><button id="alphaQuiz">Listening practice →</button></div></div></div>`;
  const face=$('alphaFace');
  let set=[],index=0;
  function progress(){
    const count=letters.filter(x=>done.has(x.letter)).length;
-   $('alphaCount').textContent=count+' of '+letters.length+' practised';
+   $('alphaCount').textContent=count+' of '+letters.length+' practiced';
    $('alphaProgress').max=letters.length;
    $('alphaProgress').value=count;
  }
@@ -51,7 +51,7 @@
    <div class="alphaGlyph" lang="hu">${item.letter} ${item.letter.toLowerCase()}</div>
    <h2 lang="hu">${item.word}</h2><div>${item.meaning}</div>
    <div class="bar"><button id="alphaListen">▶ Listen</button>
-   <button id="alphaNext" class="active">Practised ✓</button></div>
+   <button id="alphaNext" class="active">Practiced ✓</button></div>
    <p>${item.tip}</p>`;
    $('alphaListen').onclick=()=>playLines([item.word],$('alphaListen'));
    $('alphaNext').onclick=()=>{

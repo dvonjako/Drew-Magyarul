@@ -1,5 +1,3 @@
-nav button{padding:10px 15px}
-@media(max-width:600px){nav button{font-size:clamp(11px,3.4vw,14px);padding:11px 1.7vw}}
 .labControls label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}
 .labControls select,.labControls input{display:block;width:100%;margin-top:5px;font-size:16px}
 #labPieces{overflow-wrap:anywhere}
@@ -15,4 +13,20 @@ nav button{padding:10px 15px}
 #labForm{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em}
 #labPieces{padding:16px;border-radius:16px;background:var(--paper);font-size:22px;font-weight:600}
 .labControls .bar:first-child{margin-top:0}
-#labWhy{color:var(--muted)}
+#labWhy{color:var(--muted)}.guideIntro{max-width:74ch;line-height:1.6;color:var(--muted)}
+.guideGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.guideGrid>div{min-width:0}
+.guideGrid h2{margin:12px 0;font-size:clamp(24px,3vw,36px);line-height:1.2}
+.guideGrid strong,#guideBody a{color:var(--accent)}
+.guideTest{margin-top:24px;background:var(--paper);border-radius:18px;padding:18px 12px}
+.guideTest p{margin:10px 0}
+#guideResult{font-size:15px;min-height:1.5em}
+.guideSteps{justify-content:space-between}
+.guideMap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:14px}
+.guideMap button{padding:10px 2px;font-size:inherit}
+@media(max-width:760px){
+.guideGrid{grid-template-columns:1fr}
+#guideTabs{display:grid;grid-template-columns:1fr 1fr}
+#guideTabs button,.guideSteps button{padding-inline:8px}
+.guideMap{font-size:clamp(12px,3.4vw,14px)}
+}
