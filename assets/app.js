@@ -4,6 +4,7 @@ const player=new Audio();
 player.preload='none';
 let playback=0,playingButton=null;
 function stopAudio(){
+ cancelSpeech();
  playback++;
  player.onended=player.onerror=null;
  player.pause();
@@ -81,21 +82,13 @@ function home(){
   if(saved && data[saved]) $(id).textContent='Resume · '+data[saved][0];
  }
 }
-const explore=$('explore');
-document.addEventListener('click',e=>{if(!explore.contains(e.target))explore.open=false});
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&explore.open){explore.open=false;explore.querySelector('summary').focus()}
-});
-explore.addEventListener('focusout',e=>{if(e.relatedTarget&&!explore.contains(e.relatedTarget))explore.open=false});
 function navigate(target,unit){
- explore.open=false;
- explore.classList.toggle('selected',!!explore.querySelector('[data-page="'+target+'"]'));
  stopAudio();
  page=target;
  const id=page==='read'?'course':page;
  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==id);
  document.querySelectorAll('nav button').forEach(el=>{
-  if(el.dataset.page===(target==='daily'?'today':target))el.setAttribute('aria-current','page');
+  if(el.dataset.page===(target==='daily'?'today':['today','verbs','grammar'].includes(target)?target:'explore'))el.setAttribute('aria-current','page');
   else el.removeAttribute('aria-current');
  });
  if(id==='course'){
@@ -132,7 +125,7 @@ function render(){stopAudio();const select=$('sel');
 $('prev').disabled=select.selectedIndex===0;
 $('next').disabled=select.selectedIndex===select.length-1;
 remember(page,select.value);
-let j=+select.value,[t,a,h]=data[j];$('days').textContent=(j<59?'Conversation':'Short reading');$('title').textContent=t;$('note').textContent=h;$('lines').replaceChildren();$('words').replaceChildren();a.forEach((x,i)=>row($(i<5?'words':'lines'),x))}
+let j=+select.value,[t,a,h]=data[j];speechBox('readerMic',a.slice(5).map(x=>x[0]));$('days').textContent=(j<59?'Conversation':'Short reading');$('title').textContent=t;$('note').textContent=h;$('lines').replaceChildren();$('words').replaceChildren();a.forEach((x,i)=>row($(i<5?'words':'lines'),x))}
 
 let a=data[0][1],b=data[1][1],c=data[2][1];
 for(let [t,arr] of [['Open a present',[a[5],a[7],a[8],a[9],a[10]]],['Ask about their collection',[a[11],a[12],a[13],a[14],b[9],b[11]]],['Play a round',[b[13],c[5],c[7],c[8],c[12],c[13]]],['If they talk too fast',extraLines]]){let h=document.createElement('h2');h.textContent=t;$('sheet').append(h);arr.forEach(x=>row($('sheet'),x))}
@@ -204,6 +197,8 @@ function explainForm(i,k,j){
  animateIn(panel,8);
 }
 function nextQ(){
+ cancelSpeech();
+ $("verbMic").replaceChildren();$("verbStatus")?.remove();
 animateIn($('question'),22);
 let v=+$('verb').value,k=+$('tense').value,m=$('kind').selectedIndex;
 explainForm(undefined,k);
@@ -224,9 +219,10 @@ cur=choices[Math.floor(Math.random()*Math.min(choices.length,due.length>1?due.le
 correct=m===1?p:a;alt=m!==1&&k===0?({játszom:'játszok',eszem:'eszek',iszom:'iszok',alszom:'alszok',dolgozom:'dolgozok'})[a]:null;
 $('label').textContent=T[k]+' · '+inf+' / '+en;
 $('question').textContent=[p+' + '+inf,a+' → which pronoun?',p+' ___ '+cue,r[k^1][j]+' → '+T[k].split(' ')[0]+' ('+p+')'][m];
-$('typed').value='';$('typed').placeholder=m===1?'én, te, ő, mi, ti or ők':'Type or answer aloud';$('answer').textContent='';$('before').hidden=false;$('after').hidden=true;$('typed').disabled=false;staged=false
+speechBox('verbMic',[],true);
+$('typed').value='';$('typed').placeholder=m===1?'én, te, ő, mi, ti or ők':'Your answer';$('answer').textContent='';$('before').hidden=false;$('after').hidden=true;$('typed').disabled=false;staged=false
 }
-function showA(check){let val=$('typed').value.trim().toLowerCase().normalize('NFC');if(check&&!val)return;let right=val===correct||val===alt;let [i,k,j]=cur;let a=V[i][2][k][j],cue=F[i][k>>1];$('answer').textContent=(check?(right?'Correct! ':'Compare your answer. '):'')+correct+(alt?' (also '+alt+')':'')+' · '+P[j]+' '+(i===0?cue+' '+a:a+' '+cue);$('before').hidden=true;$('after').hidden=false;$('typed').disabled=true;staged=true;explainForm(i,k,j);animateIn($('answer'));$(check&&!right?'again':'got').focus()}
+function showA(check){cancelSpeech();let val=speechText($('typed').value);if(check&&!val)return;let right=val===correct||val===alt;let [i,k,j]=cur;let a=V[i][2][k][j],cue=F[i][k>>1];$('answer').textContent=(check?(right?'Correct! ':'Compare your answer. '):'')+correct+(alt?' (also '+alt+')':'')+' · '+P[j]+' '+(i===0?cue+' '+a:a+' '+cue);$('before').hidden=true;$('after').hidden=false;$('typed').disabled=true;$('verbMic').replaceChildren();$('verbStatus')?.remove();staged=true;explainForm(i,k,j);animateIn($('answer'));$(check&&!right?'again':'got').focus()}
 function grade(ok){if(!staged)return;prior=String(cur);let n=ok?Math.min(5,(progress[cur]?.n||0)+1):0;progress[cur]={n,due:Date.now()+[0,1,3,7,14,30][n]*86400000};save();nextQ();$('typed').focus()}
 for(let id of ['verb','kind','tense'])$(id).onchange=opt;
 $('again').onclick=()=>grade(false);$('got').onclick=()=>grade(true);$('check').onclick=()=>showA(true);$('reveal').onclick=()=>showA(false);

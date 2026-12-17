@@ -6,27 +6,24 @@
 <body>
 <header><button class="brand" data-page="today">Magyarul<i>.</i></button>
 <nav aria-label="Main"><button data-page="today">Today</button><button id=openverbs data-page="verbs">Practice</button><button data-page="grammar">Grammar</button>
-<details id=explore><summary>Explore</summary><div>
-<button id=lesson data-page="course">Library</button><button data-page="read">Read</button>
-<button data-page="alphabet">Alphabet</button><button data-page="numbers">Numbers</button>
-<button data-page="everyday">Everyday</button><button data-page="games">Games</button>
-</div></details></nav>
+<button data-page="explore">Explore</button></nav>
 <button id=theme aria-label="Toggle dark mode" title="Toggle theme">☾</button></header>
 <main>
 <section id=today>
-<div class=spotlights><div class=hero>
+<div class=hero>
 <div class=copy><small id=dayLabel></small>
 <h1 id=dayTitle>Say hello</h1><p id=dayHint></p>
 <button class=active id=intro>Start day 1 →</button></div></div>
-<button class=numberSpot data-page=numbers><small>Numbers　 /　 Számok</small>
-<span class=digits aria-hidden=true><i>1</i><i>2</i><i>3</i></span>
-<strong>Count in Hungarian</strong><span>Zero to a million　↗</span></button></div>
 <div class=plan>
-<small id=progressText></small><progress id=pathProgress max=56 value=0 aria-label="Course completion"></progress>
+<div class="progressLine"><small id=progressText></small><progress id=pathProgress max=56 value=0 aria-label="Course completion"></progress></div>
 <p id=finished role=status></p><span id=pathNotice></span>
+<details id=levels><summary>Change level</summary>
+<p>Start anywhere. Each level has two weeks and two speaking challenges.</p>
+<div id=levelMap></div></details>
 <div class=bar><h2>Your week</h2><select id=week aria-label="Choose a week"></select></div>
 <p id=weekGoal></p><div id=weekList></div></div>
-<h2>Explore on your own</h2>
+</section>
+<section id=explore hidden><small>Open library</small><h1>Explore</h1><p>Pick a topic and start anywhere.</p>
 <div class=cards>
 <button data-page=course><svg viewBox="0 0 24 24"><path d="M5 4h14q3 0 3 3v8q0 3-3 3H9l-6 4 1-5q-2 0-2-3V7q0-3 3-3ZM7 10h10M7 14h6"/></svg>Conversations<span id=resume>59 scenes · Real-life situations</span></button>
 <button id=practiceCard data-page=verbs><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14M12 2v20m5-16v12m5-9v6"/></svg>Verb practice<span id=due></span></button>
@@ -34,11 +31,11 @@
 </div>
 <div class="studyLinks">
 <button data-page=alphabet>Á · Cs · Gy <span>Learn the sounds</span></button>
-<button data-page=grammar>ház + ban <span>Explore endings</span></button>
+<button data-page=numbers>1 · 2 · 3 <span>Numbers</span></button>
 <button data-page=everyday>7:30 · fél nyolc <span>Everyday Hungarian</span></button>
 <button data-page=games>Word Match <span>Play two mini games</span></button></div>
-<div class=paths><small>Jump into a conversation</small>
-<div class=bar id=routes></div></div>
+<details class=paths><summary>Conversation shortcuts</summary>
+<div class=bar id=routes></div></details>
 <details><summary>Seasonal extras</summary><div class=bar><button id=quick data-page=xmas>Christmas conversation sheet</button></div></details>
 <div class="download">
 <a href="./downloads/Magyarul.apkg" download>↓ Download Magyarul for Anki</a>
@@ -85,14 +82,14 @@
 <section id=daily hidden>
 <small id=dailyLabel></small><progress id=dailyMeter max=1 aria-label="Session progress"></progress>
 <h1 id=dailyTitle></h1>
-<div id=activity aria-live=polite></div>
+<div id=activity aria-live=polite></div><div id=dailyMic></div>
 <div class=bar><button id=backStep>← Back</button><button id=againStep>Repeat day</button><button id=checkStep class=active>Show example</button><button id=nextStep class=active>Continue →</button></div>
 <button id=sceneLink>Open full conversation</button></section>
 <section hidden id=verbs><small>60 verbs · 1,236 forms</small><h1>Conjugation practice</h1>
 <label for=topic>What are you doing today?</label> <select id=topic></select>
 <div class=bar><select id=verb aria-label="Verb"><option value="-1">Mix all verbs</option></select><select id=tense aria-label="Form"></select><select id=kind aria-label="Exercise"><option>Recall</option><option>Who is it?</option><option>Fill the gap</option><option>Change tense</option><option>Tables</option></select></div>
 <div class=practice><div id=drill><small id=label></small><h2 id=question></h2>
-<input id=typed placeholder="Type or answer aloud" autocapitalize=off autocomplete=off spellcheck=false aria-label="Your answer"><div id=marks class=bar></div>
+<div class=answerEntry><input id=typed placeholder="Your answer" autocapitalize=off autocomplete=off spellcheck=false aria-label="Your answer"><div id=verbMic></div></div><div id=marks class=bar></div>
 <div class=bar id=before><button id=check class=active>Check</button><button id=reveal>Show answer</button></div>
 <div aria-live=polite id=answer></div><div id=after hidden class=bar><button id=again>Again</button><button class=active id=got>Got it</button></div>
 </div>
@@ -113,10 +110,11 @@
 <section hidden id=course><details><summary>Using the library</summary><p>Choose any conversation or story. Hide English to test understanding, then hide Hungarian and try saying each line yourself. The Today tab follows a separate eight-week path. Anki reviews run independently.</p></details>
 <div class=bar><button aria-label="Previous lesson" id=prev onclick="go(-1)">←</button><select aria-label=Lesson id=sel onchange="turn(1)"></select><button aria-label="Next lesson" id=next onclick="go(1)">→</button></div>
 <small id=days></small><h1 id=title></h1><div class=bar><button onclick="mode('')">Both</button><button onclick="mode('hideen')">Hungarian only</button><button onclick="mode('hidehu')">English only</button><button onclick="playAll(this)">Listen</button><button onclick="stopAudio()">Stop</button></div>
-<div id=lines></div><aside id=note></aside><h2>Five words and phrases</h2><div id=words></div></section><section id="grammar" hidden><small>Grammar</small><h1>Explore endings</h1><div id="labRoot"></div></section><section id="everyday" hidden><small>Everyday</small><h1>Everyday Hungarian</h1><div id="everyRoot"></div></section><section id="alphabet" hidden><small>Alphabet</small><h1>Hungarian alphabet</h1><div id="alphaRoot"></div></section><section id="games" hidden><small>Games</small><h1>Mini games</h1><div id="gameRoot"></div></section></main><div id=voice role=status hidden></div>
+<details id=readerPractice><summary>Practise a line</summary><div id=readerMic></div></details><div id=lines></div><aside id=note></aside><h2>Five words and phrases</h2><div id=words></div></section><section id="grammar" hidden><small>Grammar</small><h1>Explore endings</h1><div id="labRoot"></div></section><section id="everyday" hidden><small>Everyday</small><h1>Everyday Hungarian</h1><div id="everyRoot"></div></section><section id="alphabet" hidden><small>Alphabet</small><h1>Hungarian alphabet</h1><div id="alphaRoot"></div></section><section id="games" hidden><small>Games</small><h1>Mini games</h1><div id="gameRoot"></div></section></main><div id=voice role=status hidden></div>
 <script src="./data/lessons.js"></script>
 <script src="./data/verbs.js"></script>
 <script src="./assets/guide.js"></script>
+<script src="./assets/speaking.js"></script>
 <script src="./assets/path.js"></script>
 <script src="./data/extra.js"></script>
 <script src="./assets/audio.js"></script>

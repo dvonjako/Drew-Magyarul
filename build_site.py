@@ -29,7 +29,7 @@ def build(source, output):
     css = (source / "assets/style.css").read_bytes()
     css = css.replace(b"url(city.svg)", f"url({Path(art).name})".encode())
     html = (source / "index.html").read_text(encoding="utf8")
-    for name in ('data/endings.js','data/study.js','assets/grammar.css','assets/grammar.js','assets/everyday.css','assets/everyday.js','assets/alphabet.css','assets/alphabet.js','assets/games.css','assets/games.js', "downloads/Magyarul.apkg", "assets/style.css", "assets/guide.js", "assets/path.js", "assets/audio.js", "data/extra.js", "assets/numbers.js", "data/numbers.js", "assets/app.js", "data/verbs.js", "data/lessons.js"):
+    for name in ('data/endings.js','data/study.js','assets/grammar.css','assets/grammar.js','assets/everyday.css','assets/everyday.js','assets/alphabet.css','assets/alphabet.js','assets/games.css','assets/games.js', "downloads/Magyarul.apkg", "assets/style.css", "assets/guide.js", "assets/speaking.js", "assets/path.js", "assets/audio.js", "data/extra.js", "assets/numbers.js", "data/numbers.js", "assets/app.js", "data/verbs.js", "data/lessons.js"):
         url = asset(name, css if name.endswith(".css") else None)
         if f"./{name}" not in html:
             raise ValueError(f"Missing site reference to {name}")

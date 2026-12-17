@@ -1,13 +1,5 @@
-nav button,#explore summary{padding:10px 14px;font-size:15px}
-#explore{position:relative;margin:0;color:var(--muted);z-index:5}
-#explore summary{border-radius:40px;list-style:none;white-space:nowrap}
-#explore summary::-webkit-details-marker{display:none}
-#explore summary:after{content:" ▾"}
-#explore.selected summary,#explore[open] summary{background:var(--tint);color:var(--accent)}
-#explore>div{display:grid;grid-template-columns:1fr 1fr;position:absolute;top:calc(100% + 12px);right:0;background:var(--paper);padding:10px;box-shadow:0 14px 45px #11222735;border:1px solid var(--line);border-radius:20px}
-#explore button{text-align:left;border-radius:12px}
-#explore button:hover:not([aria-current]){background:var(--tint)}
-@media(max-width:600px){nav button,#explore summary{font-size:clamp(11px,3.3vw,14px);padding:11px 1.8vw}}
+nav button{padding:10px 15px}
+@media(max-width:600px){nav button{font-size:clamp(11px,3.4vw,14px);padding:11px 1.7vw}}
 .labControls label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}
 .labControls select,.labControls input{display:block;width:100%;margin-top:5px;font-size:16px}
 #labPieces{overflow-wrap:anywhere}

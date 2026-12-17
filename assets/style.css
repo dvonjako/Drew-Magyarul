@@ -201,3 +201,58 @@ main>section#numbers{max-width:1100px}
 #numList{grid-template-columns:repeat(4,minmax(0,1fr))}
 #numList button{font-size:15px}
 }
+#levelMap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 28px}
+#levelMap button{display:flex;flex-direction:column;text-align:left;gap:10px;padding:17px;font-size:13px}
+#levelMap strong{font-size:17px}
+#levelMap span{font-weight:400;margin-bottom:auto}
+#levelMap progress{width:100%;accent-color:var(--accent);height:8px}
+#levelMap [aria-pressed=true] progress{accent-color:var(--on)}
+@media(max-width:900px){#levelMap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:560px){#levelMap button{padding:12px}#levelMap strong{font-size:15px}}
+#today .hero{min-height:310px;display:flex;align-items:center}
+#today h1{max-width:12ch;text-wrap:balance}
+#today .plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 8px}
+#today .plan>*{grid-column:1/-1;margin:0}
+#today .plan .progressLine{grid-column:1;grid-row:1}
+#today #levels{grid-column:2;grid-row:1;justify-self:end}
+#today #levels[open]{grid-column:1/-1;grid-row:2;justify-self:stretch}
+#levels summary{color:var(--accent);padding:8px 0}
+#finished:empty,#pathNotice:empty{display:none}
+#weekGoal{font-size:16px}
+#today #weekList{margin-top:6px}
+#explore h1{margin-bottom:8px}
+#explore>p{color:var(--muted);margin:0 0 28px}
+#explore .studyLinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+#explore .studyLinks button{padding:22px 25px}
+#explore .paths{margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+#explore .download{justify-content:space-between}
+#daily{max-width:740px}
+#activity p{margin-top:0;color:var(--muted)}
+#activity h2{margin:16px 0 0}
+.answerEntry{display:flex;align-items:center;gap:6px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.answerEntry:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.answerEntry input,.answerEntry #typed{padding:11px 12px;border:0;flex:1;min-width:0;width:100%;font-size:17px;background:transparent;outline:none}
+.answerEntry button{display:grid;place-items:center;width:46px;height:46px;flex:none;border:none;background:var(--tint);color:var(--accent);border-radius:14px;padding:0}
+.answerEntry button[aria-pressed=true]{background:#b32b30;color:white}
+.micNote{font-size:14px;margin:6px 4px 12px;color:var(--muted)}
+.micNote small{font:inherit;font-size:12px;color:inherit;letter-spacing:0;text-transform:none}
+.micNote span:not(:empty){display:block;font-weight:600;color:var(--accent)}
+.micNote span:not(:empty)+small{display:none}
+.answerFeedback:not(:empty){padding:14px 0;color:var(--accent);font-weight:600}
+#dailyMic{margin:22px 0 8px}
+#dailyMic .row{background:var(--paper);padding:15px;border-radius:14px}
+#dailyMic>button{margin:0}
+#readerPractice{padding:12px 0}
+#readerMic{margin-top:12px}
+#sceneLink{font-weight:500}
+@media(max-width:680px){
+ #today .hero{min-height:0}
+ #today .copy{padding:25px 22px 45vw}
+ #today .copy h1{font-size:38px}
+ #today .progressLine progress{display:block;margin:5px 0;width:100%}
+ #today .progressLine small{font-size:10px;letter-spacing:.7px}
+ #today #week{width:100%}
+ #explore .studyLinks button{font-size:19px;padding:17px 12px}
+ #explore .studyLinks span{font-size:13px}
+}

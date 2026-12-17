@@ -110,3 +110,9 @@ Use Grammar to compare place endings or change the person, tense and object of o
 ## Exploring endings
 
 Today, Practice and Grammar stay in the header. Explore opens the library, reading, numbers, alphabet, everyday topics and games. In Grammar, change the owner, the number of owned items and the case independently. Use the ending index to compare -am on nouns and verbs. These are curated examples, not a rule for every Hungarian word. The verb explorer uses the course’s present and past paradigms.
+
+## Speaking and levels
+
+Open Change level on Today and choose any level, pick either week and open a day. Completing a day advances the recommendation from there. These four groups describe course topics, not proficiency certificates. Nothing is locked.
+
+The microphone beside an answer inserts editable Hungarian text on supported browsers. Grant microphone access when prompted. Correct the text, then check your answer. Explore is a dedicated page for self-directed study, games and the Anki download. Matching text is not a pronunciation grade. Recognition can depend on the browser, language, internet access and permissions. The browser may send audio to a speech service. Magyarul does not store recordings or transcripts. Use HTTPS for the best chance of support. The bundled playback and text drills work separately.

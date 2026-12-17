@@ -60,7 +60,38 @@ function readPath(){
  }catch{}
 }
 function dayTitle(i){return 'Day '+(i+1)+' · '+journey[i].title}
+const levels=[
+ ['Getting started','Introduce yourself and describe your morning.'],
+ ['Making plans','Talk about people and arrange to meet.'],
+ ['Going out','Shop, ask for directions and get around town.'],
+ ['Telling stories','Share memories, opinions and plans.']
+];
 function showWeek(w){
+ const level=Math.floor(w/2);
+ $('levelMap').replaceChildren();
+ levels.forEach(([title,goal],i)=>{
+  const start=i*14;
+  const count=completed.filter(n=>n>=start&&n<start+14).length;
+  const challenges=[start+6,start+13].filter(n=>completed.includes(n)).length;
+  const button=document.createElement('button');
+  button.setAttribute('aria-pressed',i===level);
+  const name=document.createElement('strong');
+  name.textContent=(i+1)+' · '+title;
+  const detail=document.createElement('span');
+  detail.textContent=goal;
+  const meter=document.createElement('progress');
+  meter.value=count;meter.max=14;meter.setAttribute('aria-label',title);
+  button.append(name,detail,meter,count+' / 14 days · '+challenges+' / 2 challenges');
+  button.onclick=()=>{
+   const next=journey.findIndex((_,n)=>n>=start&&n<start+14&&!completed.includes(n));
+   const week=Math.floor((next<0?start:next)/7);
+   $('week').value=week;
+   showWeek(week);
+   $('levels').open=false;
+   $('week').focus({preventScroll:true});
+  };
+  $('levelMap').append(button);
+ });
  const list=$('weekList');
  list.replaceChildren();
  $('weekGoal').textContent=weeks[w][1];
@@ -76,7 +107,9 @@ function showWeek(w){
  }
 }
 function refreshPath(){
- const first=journey.findIndex((_,i)=>!completed.includes(i));
+ const from=Number(recall('dailyNext'))||0;
+ let first=journey.findIndex((_,i)=>i>=from&&!completed.includes(i));
+ if(first<0)first=journey.findIndex((_,i)=>!completed.includes(i));
  currentDay=resume?.day??(first<0?0:first);
  const day=journey[currentDay];
  $('dayLabel').textContent=first<0&&!resume?'Course complete · 56 days':'Day '+(currentDay+1)+' of 56　 /　 5 min';
@@ -99,8 +132,8 @@ function activityList(day){
  }
  if(!day.review){
    const scene=day.items[0];
-   if(currentDay>0)add(journey[currentDay-1].items.at(-1),0,'warm');
-   if(currentDay>=7)add(journey[currentDay-7].items[0],1,'warm');
+   if(completed.includes(currentDay-1))add(journey[currentDay-1].items.at(-1),0,'warm');
+   if(completed.includes(currentDay-7))add(journey[currentDay-7].items[0],1,'warm');
    add(scene,0,'model');
    add(scene,0,'reply');
    add(scene,1,'model');
@@ -152,11 +185,27 @@ function renderStep(){
  }
  example.hidden=true;
  card.append(example);
+ const entry=speechBox('dailyMic',free?[]:model?[ask[0],reply[0]]:[(reverse?ask:reply)[0]]);
+ const check=$('checkStep');
+ function updateCheck(){
+  if(!model&&!free){check.hidden=false;example.hidden=true;$('nextStep').hidden=true}
+  check.textContent=entry.value.trim()?'Check answer':'Show example';
+  $('dailyMic').querySelector('.answerFeedback').textContent='';
+ }
+ entry.addEventListener('input',updateCheck);
+ if(!model&&!free)entry.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();check.click()}};
+ updateCheck();
  $('backStep').disabled=step===0;
  $('checkStep').hidden=free||model;
  $('checkStep').onclick=()=>{
+   cancelSpeech();
+   const answer=speechText(entry.value);
+   const target=speechText((reverse?ask:reply)[0]);
+   $('dailyMic').querySelector('.answerFeedback').textContent=answer?(answer===target?'Matches the example.':'Compare your wording with the example below.'):'';
    example.hidden=false;
+   $('dailyMic').append(example);
    $('checkStep').hidden=true;
+
    $('nextStep').hidden=false;
    $('nextStep').focus({preventScroll:true});
    animateIn(example);
@@ -178,6 +227,7 @@ function initPath(){
  $('nextStep').onclick=()=>{
    if(step<activities.length-1){step++;renderStep();return}
    if(!completed.includes(currentDay))completed.push(currentDay);
+   remember("dailyNext",currentDay+1);
    resume=null;
    try{localStorage.removeItem('dailyResume');localStorage.setItem(pathKey,JSON.stringify(completed))}
    catch{$('pathNotice').textContent='Storage unavailable. Progress lasts for this session.'}
