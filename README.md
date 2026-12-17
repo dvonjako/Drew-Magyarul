@@ -1,6 +1,6 @@
 # Magyarul
 
-Magyarul is a Hungarian practice app for everyday conversations. Start by asking a kid about their favorite Pokémon, talk through a bug in a game, or follow a short story in Hungarian. Each lesson pairs Hungarian lines with English translations you can hide.
+Magyarul is a Hungarian practice app for everyday conversations. Introduce yourself, ask for directions, or follow a short story in Hungarian. Each lesson pairs Hungarian lines with English translations you can hide.
 
 [Open the app locally](#run-locally) · [Download Magyarul for Anki](https://github.com/dvonjako/Drew-Magyarul/raw/refs/heads/main/downloads/Magyarul.apkg) · [Print the Christmas conversation sheet](downloads/Karacsony.pdf)
 
@@ -8,12 +8,11 @@ Magyarul is a Hungarian practice app for everyday conversations. Start by asking
 
 ![Today in dark mode](assets/preview-1280.png)
 
-## Try a five-minute session
+## Start with Today
 
-1. Open **Learn** and choose **Pokémon cards**. Read the exchange aloud.
-2. Select **English only** and try to ask “Which is the rarest?” Switch back to **Both** to check your answer.
-3. Open **Practice** and choose *játszani* (to play). Practice **te** for one person and **ti** for a group.
-4. Ask a follow-up question in your own words.
+Follow eight weeks at your own pace. Start with greetings, introduce yourself and move on to everyday tasks like shopping and finding a train. Each week has four short lessons, two reviews where you switch roles and a speaking challenge. Come back to a session in the same browser to resume it. Missing a date never skips a lesson.
+
+Use Library to explore the full conversations and Read for stories. Seasonal extras are below the everyday shortcuts. The Anki deck keeps its own order and schedule.
 
 ## What's included
 
@@ -36,7 +35,7 @@ Progress stays in the current browser and origin. A downloaded copy and the host
 | Verbs | 1,236 | Two forms per day |
 | Total | 3,061 | Seven per day |
 
-For short sessions, open **Practice** on the site and choose a topic like Talking with family, Godot & programming, or Exercise & soccer. Try a mixed round or choose one verb. Website practice and Anki reviews are independent.
+For short sessions, open **Practice** on the site and choose a topic like Talking with family, Work & technology, or Sports & leisure. Try a mixed round or choose one verb. Website practice and Anki reviews are independent.
 
 ## Run locally
 
@@ -73,12 +72,17 @@ Back up your collection first. Import the updated .apkg into the same profile. I
 
 The site and GitHub link to the same package. After a curriculum update, copy the tested dist/Magyarul.apkg into downloads/ before publishing. For a newer build, open **Actions → Build Anki decks**, select the successful run for the desired commit and download its artifact. Extract the ZIP before importing. The workflow must first be pushed and run on GitHub.
 
+### Understanding verb endings
+
+In Practice, reveal an answer or choose a table cell. The guide explains the form and lets you compare tense and object choices. On phones it appears below the exercise. The Anki backs include the same notes, and dialogue cards include a neighboring line for speaking practice.
+
 ### Building decks locally
 
 Use Python 3.13 in an isolated environment with Anki 25.9.2. From the repository root run
 
 ```powershell
 python -m pip install anki==25.9.2
+python grammar.py
 python decks.py
 python test_decks.py
 ```

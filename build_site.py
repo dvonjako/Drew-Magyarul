@@ -14,11 +14,11 @@ def build(source, output):
         digest = sha256(content).hexdigest()[:16]
         return f"{name}?v={digest}"
 
-    art = asset("assets/winter.svg")
+    art = asset("assets/city.svg")
     css = (source / "assets/style.css").read_bytes()
-    css = css.replace(b"url(winter.svg)", f"url({Path(art).name})".encode())
+    css = css.replace(b"url(city.svg)", f"url({Path(art).name})".encode())
     html = (source / "index.html").read_text(encoding="utf8")
-    for name in ("assets/style.css", "assets/app.js", "data/verbs.js", "data/lessons.js"):
+    for name in ("assets/style.css", "assets/guide.js", "assets/path.js", "assets/app.js", "data/verbs.js", "data/lessons.js"):
         url = asset(name, css if name.endswith(".css") else None)
         if f"./{name}" not in html:
             raise ValueError(f"Missing site reference to {name}")

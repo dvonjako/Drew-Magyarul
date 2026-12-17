@@ -1,5 +1,7 @@
 """Build Anki updates from the same data the offline site loads."""
 import argparse
+from html import escape
+from grammar import explain, browser_data
 import hashlib
 import json
 import time
@@ -32,16 +34,29 @@ def curriculum():
         decks[index][guid] = fields
 
     for i, (title, pairs, hint) in enumerate(array(read("lessons.js")), 1):
-        for hu, en, *ids in pairs:
+        for pos, (hu, en, *ids) in enumerate(pairs):
+            tip = escape(hint)
+            if pos >= 5:
+                # Pair consecutive turns. Keep the reading comprehension answer
+                # paired with its own question, never with the story's last line.
+                other = pos + 1 if pos % 2 else pos - 1
+                label = "Next line" if other > pos else "Previous line"
+                line, translation = pairs[other][:2]
+                tip = (f"<b>{label}</b><br>{escape(line)}<br><i>{escape(translation)}</i>"
+                       f"<br><br>{tip}")
             for guid in ids:
                 mode = modes.get(guid, "Say it in Hungarian")
                 front, back = (hu, en) if mode.startswith("Read") else (en, hu)
-                put(0, guid, [front, back, f"{i:02} · {title}", mode, hint, hu])
+                put(0, guid, [front, back, f"{i:02} · {title}", mode, tip, hu])
 
     source = read("verbs.js")
     people = array(source.split("const P ")[1])
     labels = array(source.split("const T ")[1])
-    for inf, en, rows, cues, ids in array(source):
+    verbs = array(source)
+    if (ROOT/"assets/guide.js").read_text(encoding="utf-8-sig") != browser_data(verbs):
+        raise ValueError("Run python grammar.py to refresh the shared grammar notes")
+    for verb in verbs:
+        inf, en, rows, cues, ids = verb
         for k, (row, keys) in enumerate(zip(rows, ids, strict=True)):
             cue = cues[k // 2]
             for person, ans, guid in zip(people, row, keys, strict=True):
@@ -50,6 +65,9 @@ def curriculum():
                 alt = {"játszom":"játszok", "eszem":"eszek", "iszom":"iszok", "dolgozom":"dolgozok", "alszom":"alszok"}.get(ans)
                 if k == 0 and alt:
                     hint += "  •  Also heard in conversation — " + alt
+                meaning, split, why, reason, contrast = map(escape, explain(verb,k,people.index(person)))
+                hint = (f"<b>{meaning}</b><br>{hint}<hr><b>{split}</b><br>{why}"
+                        f"<br><br>{reason}<br><br><b>Compare</b><br>{contrast}")
                 put(1, guid, [person+" + "+inf, ans, labels[k], "to "+en+" · ___ "+cue, hint, ans])
     return decks
 

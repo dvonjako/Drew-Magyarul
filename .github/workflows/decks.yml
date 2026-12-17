@@ -6,6 +6,8 @@ on:
       - 'data/**'
       - 'baseline/*.apkg'
       - 'decks.py'
+      - 'grammar.py'
+      - 'assets/guide.js'
       - 'test_decks.py'
       - '.github/workflows/decks.yml'
 permissions:

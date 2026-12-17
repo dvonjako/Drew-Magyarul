@@ -23,3 +23,11 @@ The original packages in baseline/ remain immutable inputs. The site serves down
 Local checks passed for unchanged fields, correction, addition, repeated import and real review history in disposable profiles. Edge loaded lesson and verb options at desktop and phone window sizes offline. GitHub Actions has not run yet.
 
 Next implement progress backup and validated restore, including an export helper for the standalone HTML origin. Refresh assets/preview-*.png after major UI changes. For an optional desktop updater, preview differences against the last imported fields, skip local conflicts by default and require confirmation before applying changes. Never open the live collection without permission. No publication or license decision yet.
+
+## Everyday edition
+
+The Today page opens introductions, with Christmas still in the navigation. The desktop Practice guide sits beside the drill and moves below it on narrow screens. Update grammar.py for new verbs and example phrases. Run python grammar.py before recording the Anki revisions. Keep the generated assets/guide.js in sync. Original GUIDs and ordering remain in use.
+
+## Eight-week path
+
+Today follows assets/path.js. Lesson references are one-based and turn offsets start at 5. Days are self-paced sessions. Completion and the last unfinished step use magyarulDaily1 and dailyResume. The Library and independent Anki schedule still use the original data. The optional seasonal sheet is under Seasonal extras. The home illustration is assets/city.svg.
