@@ -188,12 +188,14 @@ Language|-ul · -ül|In what language?|*Magyarul* tanulok.|I’m learning Hungar
     ${section===1?'<button id="guideVerb">Explore conjugations →</button>':''}
    </div><div class="labCard">
     <small>${question}</small><h2 lang="hu">${start}<strong>${focus}</strong>${end}</h2>
-    <p>${en}</p><div class="guideTest"><small>Your turn</small><p>${prompt}</p>
+    <p>${en}</p><button id="guideListen">▶ Listen</button><div class="guideTest"><small>Your turn</small><p>${prompt}</p>
     <b lang="hu" id="guideGap">${gap.replace('_','_____')}</b>
-    <div class="bar" id="guideAnswers" lang="hu"></div><div role="status" id="guideResult"></div></div>
+    <div class="bar" id="guideAnswers" lang="hu"></div><div role="status" id="guideResult"></div><button id="answerListen" hidden>▶ Listen to answer</button></div>
    </div></div>
    <div class="bar guideSteps"><button id="guideBack" ${pos?'':'disabled'}>← Previous</button><button class="primary" id="guideNext">${pos===rows.length-1?'Start again':'Next lesson →'}</button></div>
    ${section===0?'<details><summary>Compare all nine place cases</summary><p>Pick the relationship, then the direction. Select a form to see its lesson.</p><div class="guideMap"><b>Where?</b><b>Where to?</b><b>Where from?</b></div></details><p>Further reading · <a href="https://www.hungarianreference.com/Nouns/">HungarianReference noun cases</a></p>':''}`;
+  $('guideListen').onclick=()=>playLines([hu.replaceAll('*','')],$('guideListen'));
+  $('answerListen').onclick=()=>playLines([gap.replace('_',answer)],$('answerListen'));
   function move(i){
    positions[section]=i;
    showGuide();
@@ -223,6 +225,7 @@ Language|-ul · -ül|In what language?|*Magyarul* tanulok.|I’m learning Hungar
     b.disabled=true;
     $('guideResult').textContent=right?'Correct! '+title+' · '+question:'Try again. '+question+' '+suffix;
     if(right){
+     $('answerListen').hidden=false;
      $('guideGap').textContent=gap.replace('_',answer);
      for(const choice of $('guideAnswers').children)choice.disabled=true;
     }

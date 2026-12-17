@@ -10,18 +10,32 @@
 <button id=theme aria-label="Toggle dark mode" title="Toggle theme">☾</button></header>
 <main>
 <section id=today>
-<div class=hero>
+<div class="todayGrid"><div class=hero>
 <div class=copy><small id=dayLabel></small>
 <h1 id=dayTitle>Say hello</h1><p id=dayHint></p>
 <button class=active id=intro>Start day 1 →</button></div></div>
+<aside class="warmup" aria-label="Listening warm-up">
+<div class="warmTop"><small>Listen and repeat</small><span id="phraseCount"></span></div>
+<div aria-live="polite"><h2 id="phraseHu" lang="hu"></h2><p id="phraseEn"></p></div>
+<div class="warmActions"><button id="phrasePlay" aria-label="Play or stop phrase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m5-8v12m4-15v18m4-14v10m5-7v4"/></svg> Listen</button>
+<button id="phrasePrev" aria-label="Previous phrase">←</button><button id="phraseNext" aria-label="Next phrase">→</button></div>
+</aside></div>
 <div class=plan>
-<div class="progressLine"><small id=progressText></small><progress id=pathProgress max=56 value=0 aria-label="Course completion"></progress></div>
+<div class="progressLine"><small id=progressText></small><progress id=pathProgress max=168 value=0 aria-label="Course completion"></progress></div>
 <p id=finished role=status></p><span id=pathNotice></span>
-<details id=levels><summary>Change level</summary>
-<p>Start anywhere. Each level has two weeks and two speaking challenges.</p>
-<div id=levelMap></div></details>
-<div class="bar weekTools"><h2>Your week</h2><select id=week aria-label="Choose a week"></select></div>
-<p id=weekGoal></p><div id=weekList></div></div>
+<div class="courseHeading"><h2>Your path</h2><button id="locateDay">Current day ↗</button></div>
+<div id=levelMap role=group aria-label="Choose a level"></div>
+<p id=stageGoal></p><div id=weekChoices role=group aria-label="Choose a week"></div>
+<p id=weekGoal></p><div id=weekList></div>
+<details id="stageReview"><summary id="checkpointTitle"></summary>
+<p>Try each skill twice on different days with unfamiliar material. Ask a Hungarian speaker to check your meaning and ask a surprise question. Tick only what you can do without notes. These are personal checks, not a certificate.</p>
+<div id="skillChecks"></div></details>
+<details><summary>How to work toward B1</summary>
+<p>Each stage has eight weeks. Start wherever the tasks feel challenging. Repeat a week if you still need the examples. The daily time estimates are starting points.</p>
+<p><b>A1</b> · Listen, repeat and replace one detail with your own. Practice greetings and simple questions with a partner. Add a short note about your day.</p>
+<p><b>A2</b> · Each week, listen to a conversation, read a new message and practice useful phrases. Then role-play, write, retell and handle a surprise. Use the Grammar tab to check endings.</p>
+<p><b>B1</b> · Add a fresh Hungarian recording or article each day. Summarize it before checking unfamiliar words. Twice a week, have a 15-minute unscripted conversation and ask for feedback on a longer message. Keep a notebook of corrections and reuse them the next day.</p>
+<p>Day counts track practice. Use the skill checks and feedback to decide when to move on. Take extra time for any skill that still feels difficult.</p></details></div>
 </section>
 <section id=explore hidden><small>Open library</small><h1>Explore</h1><p>Pick a topic and start anywhere.</p>
 <div class=cards>
@@ -86,7 +100,7 @@
 <div class="bar lessonActions"><button id=backStep>← Back</button><button id=againStep>Repeat day</button><button id=checkStep class=active>Show example</button><button id=nextStep class=active>Continue →</button></div>
 <button id=sceneLink>Open full conversation ↗</button></section>
 <section hidden id=verbs><small>60 verbs · 1,236 forms</small><h1>Conjugation practice</h1>
-<div class=filters><label>Topic<select id=topic></select></label><label>Verb<select id=verb aria-label="Verb"><option value="-1">Mix all verbs</option></select></label><label>Form<select id=tense aria-label="Form"></select></label><label>Exercise<select id=kind aria-label="Exercise"><option>Recall</option><option>Who is it?</option><option>Fill the gap</option><option>Change tense</option><option>Tables</option></select></label></div>
+<div id="exerciseOptions" role="group" aria-label="Exercise"></div><div class=filters><label>Topic<select id=topic></select></label><label>Verb<select id=verb aria-label="Verb"><option value="-1">Mix all verbs</option></select></label><label>Form<select id=tense aria-label="Form"></select></label><label hidden>Exercise<select id=kind aria-label="Exercise"><option>Recall</option><option>Who is it?</option><option>Fill the gap</option><option>Change tense</option><option>Tables</option></select></label></div>
 <div class=practice><div id=drill><small id=label></small><h2 id=question></h2>
 <div class=answerEntry><input id=typed placeholder="Your answer" autocapitalize=off autocomplete=off spellcheck=false aria-label="Your answer"><div id=verbMic></div></div><div id=marks class=bar></div>
 <div class=bar id=before><button id=reveal>Show answer</button><button id=check class=active>Check →</button></div>

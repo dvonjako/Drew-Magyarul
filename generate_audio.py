@@ -29,6 +29,20 @@ def phrases(root):
     verbs = (root/"data/verbs.js").read_text(encoding="utf8").split("=",1)[1]
     for inf, _, rows, *_ in json.JSONDecoder().raw_decode(verbs.strip())[0]:
         lines.extend(word for row in rows for word in row)
+    path = (root/"assets/path.js").read_text(encoding="utf8")
+    units = path.split("const extensions=`", 1)[1].split("`", 1)[0]
+    for unit in units.splitlines():
+        fields = unit.split("|")
+        lines.append(fields[2])
+        lines.extend(pair.split(" · ")[0] for pair in fields[5].split(" / "))
+    for pair in ("Miért gondolod így?", "És neked?", "Egyrészt… másrészt…", "Azért…, mert…"):
+        lines.append(pair)
+    grammar = (root/"assets/grammar.js").read_text(encoding="utf8")
+    for row in grammar.splitlines():
+        if row.count("|")==10 and "*" in row:
+            fields = row.split("|")
+            lines.append(fields[3].replace("*",""))
+            lines.append(fields[7].replace("_",fields[8]))
     return {line: clip_id(line) for line in lines}
 
 

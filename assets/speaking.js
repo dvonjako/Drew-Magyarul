@@ -6,11 +6,17 @@ function cancelSpeech(){
 function speechText(text){
  return text.normalize('NFC').toLocaleLowerCase('hu-HU').replace(/[\p{P}\s]+/gu,' ').trim();
 }
-function speechBox(id,targets=[],verb=false){
+function speechBox(id,targets=[],verb=false,longAnswer=false){
  const box=document.getElementById(id);
  const mic='<button type="button" aria-label="Dictate Hungarian" aria-pressed="false" title="Dictate Hungarian"><svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg></button>';
  box.innerHTML=verb?mic:`<div class="answerEntry"><input type="text" lang="hu" aria-label="Hungarian answer" placeholder="Type or dictate in Hungarian" autocomplete="off" spellcheck="false">${mic}</div><div class="answerFeedback" role="status"></div>`;
- const input=verb?document.getElementById('typed'):box.querySelector('input');
+ if(longAnswer){
+   const area=document.createElement('textarea');
+   area.lang='hu';area.rows=5;area.spellcheck=false;
+   area.setAttribute('aria-label','Hungarian response');
+   box.querySelector('input').replaceWith(area);
+ }
+ const input=verb?document.getElementById('typed'):box.querySelector(longAnswer?'textarea':'input');
  const parent=verb?box.parentElement:box;
  if(verb)document.getElementById('verbStatus')?.remove();
  const note=document.createElement('div');
@@ -19,7 +25,7 @@ function speechBox(id,targets=[],verb=false){
  note.innerHTML='<span role="status"></span><small>Dictation may use your browser’s speech service.</small>';
  if(verb)parent.after(note);else box.append(note);
  const button=box.querySelector('button'),status=note.firstChild;
- if(!verb&&targets.length!==1){
+ if(!verb&&!longAnswer&&targets.length!==1){
    const submit=document.createElement('button');
    submit.textContent=targets.length?'Check wording':'Done';
    submit.disabled=true;

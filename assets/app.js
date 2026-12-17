@@ -198,7 +198,20 @@ function explainForm(i,k,j){
  if(V[i][2].length===4)swap(k>=2?'See indefinite':'See definite',k^2);
  animateIn(panel,8);
 }
+Array.from($('kind').options).forEach((option,i)=>{
+ const button=document.createElement('button');
+ button.textContent=option.textContent;
+ button.onclick=()=>{
+  if($('kind').selectedIndex===i)return;
+  $('kind').selectedIndex=i;
+  opt();
+ };
+ $('exerciseOptions').append(button);
+});
 function nextQ(){
+ Array.from($('exerciseOptions').children).forEach((button,i)=>{
+  button.setAttribute('aria-pressed',i===$('kind').selectedIndex);
+ });
  cancelSpeech();
  $("verbMic").replaceChildren();$("verbStatus")?.remove();
 animateIn($('question'),22);
