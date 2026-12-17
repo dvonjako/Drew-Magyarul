@@ -1,11 +1,61 @@
 const $=x=>document.getElementById(x);
-let voice=null;
-function voices(){voice=window.speechSynthesis?.getVoices().find(v=>/^hu(-|_|$)/i.test(v.lang));$('voice').textContent=voice?'Audio • '+voice.name:'Audio needs a Hungarian speech voice in this browser. All text works offline.'}
-if(window.speechSynthesis){speechSynthesis.onvoiceschanged=voices}voices()
-function stopAudio(){window.speechSynthesis?.cancel()}
-function speak(s){if(!voice){$('voice').scrollIntoView();return}let a=new SpeechSynthesisUtterance(s);a.lang='hu-HU';a.voice=voice;a.rate=.86;speechSynthesis.speak(a)}
-function playAll(){stopAudio();data[+$('sel').value][1].slice(5).forEach(x=>speak(x[0]))}
-function row(el,[hu,en]){let d=document.createElement('div');d.className='row';let b=document.createElement('b'),e=document.createElement('span'),p=document.createElement('button');b.lang='hu';b.className='hu';e.className='en';p.textContent='▶';p.ariaLabel='Play Hungarian';p.onclick=()=>{stopAudio();speak(hu)};b.append(p,hu);e.textContent=en;d.append(b,e);el.append(d)}
+const synth=window.speechSynthesis;
+let playback=0;
+function hungarianVoice(){
+ const list=synth?.getVoices() || [];
+ return list.find(v=>v.localService && /^hu(-|_|$)/i.test(v.lang))
+     || list.find(v=>/^hu(-|_|$)/i.test(v.lang));
+}
+function stopAudio(){
+ playback++;
+ synth?.cancel();
+ $('voice').hidden=true;
+}
+function playLines(lines,button){
+ stopAudio();
+ const token=playback;
+ const status=$('voice');
+ function message(text){
+   if(token!==playback)return;
+   button.closest('.row,.bar').after(status);
+   status.textContent=text;
+   status.hidden=false;
+ }
+ if(!synth || !window.SpeechSynthesisUtterance){
+   message('This browser doesn’t support speech playback. Try another browser or practise aloud with the text.');
+   return;
+ }
+ function start(retry){
+   if(token!==playback)return;
+   const voice=hungarianVoice();
+   if(!voice){
+     if(retry){
+       message('Checking for Hungarian voices…');
+       setTimeout(()=>start(false),800);
+     }else{
+       message('No Hungarian voice found. Add a Hungarian text-to-speech voice in your device’s speech settings, then press Play again. You can also continue by reading aloud.');
+     }
+     return;
+   }
+   status.hidden=true;
+   function next(i){
+     if(token!==playback || i>=lines.length)return;
+     const utterance=new SpeechSynthesisUtterance(lines[i]);
+     utterance.lang='hu-HU';
+     utterance.voice=voice;
+     utterance.rate=.86;
+     utterance.onend=()=>next(i+1);
+     utterance.onerror=()=>message('Hungarian playback stopped. Check your device’s speech settings and try again.');
+     synth.speak(utterance);
+   }
+   next(0);
+ }
+ start(true);
+}
+function playAll(button){
+ playLines(data[+$('sel').value][1].slice(5).map(pair=>pair[0]),button);
+}
+function row(el,[hu,en]){let d=document.createElement('div');d.className='row';let b=document.createElement('b'),e=document.createElement('span'),p=document.createElement('button');b.lang='hu';b.className='hu';e.className='en';p.textContent='▶';p.ariaLabel='Play Hungarian';p.onclick=()=>playLines([hu],p);b.append(p,hu);e.textContent=en;d.append(b,e);el.append(d)}
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const root=document.documentElement;
