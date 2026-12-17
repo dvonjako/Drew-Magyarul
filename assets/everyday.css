@@ -1,0 +1,13 @@
+.everySplit{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.everySplit>*{min-width:0}
+.everyFace,.everyIndex{padding:clamp(16px,3vw,30px);border-radius:26px;box-shadow:var(--shade);background:var(--paper)}
+.everyFace{background:var(--sky);text-align:center}
+.everySplit .bar{justify-content:center}
+#everyEnglish{font-size:21px;margin:20px 0 8px}
+#everyWord{min-height:1.2em;margin:12px 0;font:clamp(26px,3vw,38px)/1.2 Georgia;overflow-wrap:anywhere}
+#everyChoices{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#everyChoices button{flex:auto;padding:9px 12px}
+#everyClock{width:132px;aspect-ratio:1;margin:22px auto;border-radius:50%;position:relative;background:radial-gradient(circle,var(--paper) 59%,transparent 60%),repeating-conic-gradient(var(--muted) 0deg 1.5deg,var(--paper) 1.5deg 30deg);border:6px solid var(--paper);box-shadow:var(--shade)}
+#everyClock i{position:absolute;bottom:50%;left:calc(50% - 3px);width:6px;height:29%;border-radius:6px;background:var(--ink);transform-origin:50% 100%;transform:rotate(var(--hour))}
+#everyClock i+i{background:var(--rust);height:40%;transform:rotate(var(--minute))}
+@media(max-width:760px){.everySplit{grid-template-columns:1fr;gap:8px}#everyTopics{gap:6px}#everyTopics button,.everySplit .bar button{padding:9px 11px}.everySplit>div:first-child{position:static}}

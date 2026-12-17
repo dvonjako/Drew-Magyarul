@@ -102,3 +102,7 @@ The source packages in baseline/ are inputs for the builder. Use the combined do
 Tap ▶ to play a line or tap again to stop. Listen plays a full scene in order. Keep the audio folder beside index.html for offline use. The clips are synthetic speech generated locally with [Piper's Hungarian Imre voice](https://huggingface.co/rhasspy/piper-voices/blob/main/hu/hu_HU/imre/medium/MODEL_CARD). No browser voices, accounts, or speech service are required.
 
 For new lines, install piper-tts==1.9.2 and lameenc. Save hu_HU-imre-medium.onnx and its .onnx.json sidecar as dist/imre.onnx and dist/imre.onnx.json. Run python generate_audio.py and python build_site.py. Commit assets/audio.js and the new MP3s. Existing clips are reused by text hash.
+
+## Short courses and games
+
+Use Grammar to compare place endings or change the person, tense and object of olvasni. Everyday includes time, dates, money and four word groups. Alphabet saves practice marks in the current browser. Games offers Word Match and Suffix Challenge. All four sections share the bundled player. New content lives in data/study.js. After edits run generate_audio.py before build_site.py. Standalone number pronunciation overrides in generate_audio.py also determine the media filenames used by Anki.

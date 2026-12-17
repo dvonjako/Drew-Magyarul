@@ -1,0 +1,11 @@
+.alphaLayout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+#alphaFace,#alphaShelf{border-radius:26px;padding:clamp(18px,3vw,32px);background:var(--paper);box-shadow:var(--shade);min-width:0}
+#alphaFace{background:var(--sky);text-align:center}
+.alphaGlyph{font:clamp(52px,7vw,88px)/1.25 Georgia,serif;margin:15px 0}
+#alphaFace h2{margin:12px 0}
+#alphaFace .bar{justify-content:center}
+#alphaProgress{display:block;width:100%;accent-color:var(--accent);height:10px;margin-top:12px}
+#alphaKeys{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px}
+#alphaKeys button{font-size:17px;padding:10px 5px}
+#alphaAnswers button:disabled{opacity:.8}
+@media(max-width:720px){.alphaLayout{grid-template-columns:1fr}#alphaTabs button{padding:9px 11px}}

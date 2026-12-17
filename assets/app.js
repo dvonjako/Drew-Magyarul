@@ -24,7 +24,7 @@ function playLines(lines,button){
    if(token!==playback)return;
    stopAudio();
    const status=$('voice');
-   button.closest('.row,.bar').after(status);
+   (button.closest('.row,.bar')||button).after(status);
    status.textContent='Audio couldn’t load. Check your connection or offline files and tap Play again.';
    status.hidden=false;
  }

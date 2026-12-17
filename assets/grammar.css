@@ -1,0 +1,13 @@
+nav button{padding:10px 11px;font-size:14px}
+@media(max-width:1100px){header{padding:14px 0 20px}nav{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(9,1fr);border-radius:22px}nav button{padding:10px 2px;font-size:13px}}
+@media(max-width:800px){nav{grid-template-columns:repeat(3,1fr)}nav button{padding:7px 0}}
+.studyLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:14px;margin-top:18px}
+.studyLinks button{text-align:left;font:24px Georgia;padding:24px;background:var(--tint);border:none;border-radius:20px}
+.studyLinks span{display:block;font:600 14px system-ui;margin-top:12px;color:var(--accent)}
+.labCard,.labControls{border-radius:26px;padding:clamp(18px,3vw,32px);box-shadow:var(--shade);background:var(--paper)}
+.labCard{background:var(--sky);text-align:center;overflow-wrap:anywhere}
+.labCard .bar{justify-content:center}
+#labForm{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em}
+#labPieces{padding:16px;border-radius:16px;background:var(--paper);font-size:22px;font-weight:600}
+.labControls .bar:first-child{margin-top:0}
+#labWhy{color:var(--muted)}

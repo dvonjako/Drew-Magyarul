@@ -1,0 +1,11 @@
+#gameRoot{max-width:760px;margin:auto}
+#gameMeter{width:100%;height:8px;accent-color:var(--accent)}
+#gameBoard.pairBoard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pairBoard>div{display:grid;grid-template-rows:repeat(5,1fr);gap:9px}
+.pairBoard button{min-height:54px;padding:10px 6px;overflow-wrap:anywhere}
+.pairBoard button:disabled{background:var(--tint);color:var(--accent);opacity:.85}
+.suffixBoard h2{background:var(--sky);text-align:center;border-radius:20px;padding:36px 12px;font-size:clamp(32px,6vw,58px)}
+.suffixBoard button{flex:1 0 25%}
+.suffixBoard button.active{opacity:1}
+#gameFeedback{min-height:1.6em;font-weight:600}
+#gameScore{margin-left:auto}

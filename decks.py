@@ -1,5 +1,6 @@
 """Build Anki updates from the same data the offline site loads."""
 import argparse
+from generate_audio import clip_id
 from html import escape
 from grammar import explain, browser_data
 import hashlib
@@ -70,7 +71,7 @@ def curriculum():
                         f"<br><br>{reason}<br><br><b>Compare</b><br>{contrast}")
                 put(1, guid, [person+" + "+inf, ans, labels[k], "to "+en+" · ___ "+cue, hint, ans])
     for number, word, hint, guid in array(read("numbers.js")):
-        clip = hashlib.sha256(word.encode()).hexdigest()[:16]+".mp3"
+        clip = clip_id(word)+".mp3"
         put(0, guid, [f"{number:,}", word, "Numbers", "Say the number in Hungarian",
                       f"[sound:{clip}]<br>{escape(hint)}", word])
     return decks
@@ -157,7 +158,7 @@ def build(decks, revisions, output, stamp):
             numbers["conf"] = config["id"]
             manager.save(numbers)
             for _, word, _, _ in array(read("numbers.js")):
-                filename = hashlib.sha256(word.encode()).hexdigest()[:16]+".mp3"
+                filename = clip_id(word)+".mp3"
                 col.media.add_file(str(ROOT/"audio"/filename))
             # Use the original curriculum units, keeping each card's due position.
             sections = {"Conversations": [], "Readings": []}

@@ -4,6 +4,14 @@ from hashlib import sha256
 import json
 
 
+# Standalone cardinal numbers differ from unstressed articles.
+PRONUNCIATION = {"egy":"[[ˈɛɟː.]]", "nulla":"[[nˈulːɒ.]]", "Aquincum":"Akvinkum."}
+
+
+def clip_id(line):
+    return sha256(PRONUNCIATION.get(line,line).encode()).hexdigest()[:16]
+
+
 def phrases(root):
     text = (root / "data/lessons.js").read_text(encoding="utf-8-sig")
     lessons = json.JSONDecoder().raw_decode(text.split("=", 1)[1].strip())[0]
@@ -12,7 +20,14 @@ def phrases(root):
     lines.extend(pair[0] for pair in json.JSONDecoder().raw_decode(extra.strip())[0])
     numbers = (root/"data/numbers.js").read_text(encoding="utf8").split("=",1)[1]
     lines.extend(row[1] for row in json.JSONDecoder().raw_decode(numbers.strip())[0])
-    return {line: sha256(line.encode()).hexdigest()[:16] for line in lines}
+    study = (root/"data/study.js").read_text(encoding="utf8").split("=",1)[1]
+    groups = json.JSONDecoder().raw_decode(study.strip())[0]
+    lines.extend(row[0] for group in groups.values() for row in group)
+    verbs = (root/"data/verbs.js").read_text(encoding="utf8").split("=",1)[1]
+    for inf, _, rows, *_ in json.JSONDecoder().raw_decode(verbs.strip())[0]:
+        if inf == "olvasni":
+            lines.extend(word for row in rows for word in row)
+    return {line: clip_id(line) for line in lines}
 
 
 def generate():
@@ -41,7 +56,7 @@ def generate():
         encoder.set_channels(1)
         encoder.set_bit_rate(64)
         encoder.set_quality(2)
-        pcm = b"".join(chunk.audio_int16_bytes for chunk in voice.synthesize(line, settings))
+        pcm = b"".join(chunk.audio_int16_bytes for chunk in voice.synthesize(PRONUNCIATION.get(line,line), settings))
         if not pcm or not any(pcm):
             raise ValueError(line)
         audio = encoder.encode(pcm + bytes(8800)) + encoder.flush()
